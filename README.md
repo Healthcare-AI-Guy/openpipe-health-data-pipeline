@@ -6,7 +6,7 @@
 
 We join hospital, clinician, ownership and Medicare records so you don’t have to scrape CMS. Every table has a [SQL query](pipeline/sql) and a [source definition](pipeline/sources.ts). Run them locally, change the joins or use our free hosted API with your own app or AI agent.
 
-[Data catalog](https://openpipe.health/docs/data/datasets/) · [Columns and joins](https://openpipe.health/docs/data/tables/) · [Download Parquet](https://openpipe.health/docs/data/bulk-downloads/) · [REST API](https://openpipe.health/docs/quickstart/) · [MCP](https://openpipe.health/docs/mcp/)
+[Data catalog](https://openpipe.health/docs/data/datasets/) · [Columns and joins](https://openpipe.health/docs/data/tables/) · [Download Parquet](https://openpipe.health/docs/data/bulk-downloads/) · [REST API](https://openpipe.health/docs/quickstart/) · [MCP](https://openpipe.health/docs/mcp/) · [AI agent guide](https://openpipe.health/docs/agents/)
 
 ## Get started
 

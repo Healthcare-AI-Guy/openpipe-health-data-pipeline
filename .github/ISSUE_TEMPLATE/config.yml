@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or idea
-    url: https://github.com/rss2086/openpipe-health-community/discussions
+    url: https://github.com/rss2086/openpipe-health-data/discussions
     about: Ask in Discussions
   - name: Account or private question
     url: mailto:support@openpipe.health

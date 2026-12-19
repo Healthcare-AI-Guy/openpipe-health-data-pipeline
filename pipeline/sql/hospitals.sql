@@ -1,0 +1,61 @@
+-- One row per hospital CCN: PECOS enrollment (identity, type flags) + latest cost report (size, financials) + owners.
+WITH enr AS (
+  SELECT * FROM read_csv('{{raw}}/hospital_enrollments.csv', header = true, all_varchar = true)
+  WHERE "CCN" IS NOT NULL AND trim("CCN") <> ''
+  QUALIFY row_number() OVER (PARTITION BY lpad("CCN", 6, '0') ORDER BY "ENROLLMENT ID") = 1
+),
+cost AS (
+  SELECT *, lpad("Provider CCN", 6, '0') AS ccn
+  FROM read_csv('{{raw}}/hospital_cost_report.csv', header = true, all_varchar = true)
+  QUALIFY row_number() OVER (PARTITION BY lpad("Provider CCN", 6, '0')
+    ORDER BY try_strptime("Fiscal Year End Date", '%m/%d/%Y') DESC NULLS LAST) = 1
+),
+own AS (
+  SELECT
+    "ENROLLMENT ID" AS enrollment_id,
+    CAST(count(*) AS INTEGER) AS owner_count,
+    bool_or("PRIVATE EQUITY COMPANY - OWNER" = 'Y') AS has_pe,
+    -- Largest party that actually holds equity; use the CMS owner ID to break equal stakes.
+    arg_max(
+      coalesce(nullif("ORGANIZATION NAME - OWNER", ''), trim(concat_ws(' ', "FIRST NAME - OWNER", "LAST NAME - OWNER"))),
+      TRY_CAST("PERCENTAGE OWNERSHIP" AS DOUBLE) ORDER BY "ASSOCIATE ID - OWNER"
+    ) FILTER (WHERE TRY_CAST("PERCENTAGE OWNERSHIP" AS DOUBLE) > 0) AS top_owner
+  FROM read_csv('{{raw}}/hospital_owners.csv', header = true, all_varchar = true)
+  GROUP BY 1
+)
+SELECT
+  coalesce(lpad(enr."CCN", 6, '0'), cost.ccn) AS ccn,
+  TRY_CAST(enr."NPI" AS BIGINT) AS npi,
+  coalesce(nullif(enr."DOING BUSINESS AS NAME", ''), nullif(enr."ORGANIZATION NAME", ''), cost."Hospital Name") AS name,
+  nullif(enr."ORGANIZATION NAME", '') AS dba,
+  coalesce(nullif(enr."ADDRESS LINE 1", ''), cost."Street Address") AS address,
+  coalesce(nullif(enr."CITY", ''), cost."City") AS city,
+  coalesce(nullif(enr."STATE", ''), cost."State Code") AS state,
+  left(coalesce(nullif(enr."ZIP CODE", ''), cost."Zip Code"), 5) AS zip5,
+  nullif(enr."ORGANIZATION TYPE STRUCTURE", '') AS org_structure,
+  CASE enr."PROPRIETARY NONPROFIT" WHEN 'P' THEN 'proprietary' WHEN 'N' THEN 'non-profit' END AS ownership,
+  nullif(cost."Type of Control", '') AS control_type,
+  nullif(cost."CCN Facility Type", '') AS facility_type,
+  enr."SUBGROUP - ACUTE CARE" = 'Y' AS is_acute_care,
+  cost."CCN Facility Type" = 'CAH' AS is_critical_access,
+  enr."SUBGROUP - CHILDRENS" = 'Y' AS is_childrens,
+  enr."SUBGROUP - PSYCHIATRIC" = 'Y' AS is_psychiatric,
+  enr."SUBGROUP - REHABILITATION" = 'Y' AS is_rehabilitation,
+  enr."SUBGROUP - LONG-TERM" = 'Y' AS is_long_term,
+  nullif(cost."Rural Versus Urban", '') AS rural_urban,
+  CAST(TRY_CAST(cost."Number of Beds" AS DOUBLE) AS INTEGER) AS beds,
+  CAST(TRY_CAST(cost."Total Discharges (V + XVIII + XIX + Unknown)" AS DOUBLE) AS INTEGER) AS discharges,
+  TRY_CAST(cost."FTE - Employees on Payroll" AS DOUBLE) AS fte,
+  TRY_CAST(cost."Net Patient Revenue" AS DOUBLE) AS net_patient_revenue,
+  TRY_CAST(cost."Total Costs" AS DOUBLE) AS total_costs,
+  TRY_CAST(cost."Net Income" AS DOUBLE) AS net_income,
+  CAST(try_strptime(cost."Fiscal Year End Date", '%m/%d/%Y') AS DATE) AS fiscal_year_end,
+  own.owner_count,
+  own.has_pe AS has_private_equity_owner,
+  own.top_owner
+FROM enr
+FULL OUTER JOIN cost ON cost.ccn = lpad(enr."CCN", 6, '0')
+LEFT JOIN own ON own.enrollment_id = enr."ENROLLMENT ID"
+WHERE coalesce(enr."CCN", cost.ccn) IS NOT NULL
+-- A CCN can carry more than one PECOS enrollment; keep the one with a cost report.
+QUALIFY row_number() OVER (PARTITION BY coalesce(lpad(enr."CCN", 6, '0'), cost.ccn) ORDER BY cost."Number of Beds" IS NULL, enr."ENROLLMENT ID") = 1

@@ -1,21 +1,73 @@
-# Openpipe Health community
+# Openpipe Health Data
 
-Questions, ideas and data issues for [Openpipe Health](https://openpipe.health): free, cleaned US healthcare public data through a REST API and an MCP server for AI agents.
+**Open-source healthcare data infrastructure.** Build a warehouse with 92 million US healthcare records across 101 tables, or query individual files without an account.
 
-- **Get an API key:** https://openpipe.health/app
-- **Docs:** https://openpipe.health/docs/
-- **Connect your agent:** https://openpipe.health/docs/agent-prompt.txt
+We join hospital, clinician, ownership and Medicare records so you don’t have to scrape CMS. Every table has a [SQL query](pipeline/sql) and a [source definition](pipeline/sources.ts). Run them locally, change the joins or use our free hosted API with your own app or AI agent.
 
-## Where to post
+[Data catalog](https://openpipe.health/docs/data/datasets/) · [Columns and joins](https://openpipe.health/docs/data/tables/) · [Download Parquet](https://openpipe.health/docs/data/bulk-downloads/) · [REST API](https://openpipe.health/docs/quickstart/) · [MCP](https://openpipe.health/docs/mcp/)
 
-| You want to… | Go to |
+## Get started
+
+Install [Bun](https://bun.sh/), Git, curl and unzip on Linux or macOS.
+
+```sh
+git clone https://github.com/rss2086/openpipe-health-data.git
+cd openpipe-health-data
+bun install --frozen-lockfile
+bun run snapshot
+```
+
+Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read the files in `.data/parquet/` directly, so keep that directory in place. The download requires no API key or database server.
+
+## Rebuild from the source files
+
+| Goal | Command |
 | --- | --- |
-| Ask how to do something | [Discussions → Q&A](../../discussions/categories/q-a) |
-| Suggest a dataset or feature | [Discussions → Ideas](../../discussions/categories/ideas) |
-| Show what you built | [Discussions → Show and tell](../../discussions/categories/show-and-tell) |
-| Report wrong or missing data | [New issue → Data problem](../../issues/new?template=data-problem.yml) |
-| Report an API or MCP bug | [New issue → Bug](../../issues/new?template=bug.yml) |
+| Join enrollment, cost reports and ownership from CMS with [hospitals.sql](pipeline/sql/hospitals.sql) | `bun run build --only hospitals` |
+| Reproduce the homepage release | `bun run snapshot --only hospitals --release a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d` |
+| Rebuild selected tables and their dependencies | `bun run build --only hospitals,hospital_quality` |
+| Process all sources | `bun run build` |
 
-Private or account questions: support@openpipe.health. Never post your API key.
+The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d/manifest.json) records the source, version, file size, row count and checksum for each file. Two additional files index Part D prescriptions. The 101 views cover the primary tables.
 
-The data comes from public sources (CMS, FDA, HRSA, Census and others). They do not endorse Openpipe Health.
+A full source build uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space for raw files and intermediate results. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
+
+Four Form 990 tables use hospital extracts prepared by Philanthropia. Set `PHILANTHROPIA_HOSPITALS` to the directory containing the [four input files](pipeline/fetch/irs990-hospitals.ts) to run their SQL. Otherwise the build downloads the four verified Openpipe tables. The upstream IRS XML parser is separate.
+
+## Which Texas hospitals reported the most beds?
+
+CMS publishes names and locations in enrollment files and bed counts in cost reports. We match the records by CMS Certification Number (CCN). The [hospitals table](https://openpipe.health/docs/data/tables/#hospitals) gives you one row per CCN.
+
+Paste this into [DuckDB](https://duckdb.org/) to query the [homepage example](https://openpipe.health/#product) without installing the pipeline. For a local query, open `.data/openpipe.duckdb` and replace `read_parquet(...)` with `hospitals`.
+
+```sql
+SELECT name, city, beds, fiscal_year_end, ccn
+FROM read_parquet('https://data.openpipe.health/releases/a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d/hospitals.parquet')
+WHERE state = 'TX' AND beds IS NOT NULL
+ORDER BY beds DESC, ccn
+LIMIT 5;
+```
+
+The first result is Methodist Hospital in San Antonio, with 1,863 beds for the fiscal year ending June 30, 2025. The reporting dates vary by hospital. Change `'TX'` to another state or add a filter on `fiscal_year_end` to compare a single period.
+
+## Check the source
+
+This query uses a [specific release](https://data.openpipe.health/releases/a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d/manifest.json) so you can reproduce the result. For newer data, start with [latest.json](https://data.openpipe.health/latest.json). Each manifest lists the original publisher, source URL, version, row count and SHA-256 checksum for each file. Check the publisher’s terms before reusing a dataset.
+
+## Sources and license
+
+[MIT](LICENSE) covers the pipeline code. Each dataset retains its publisher’s terms. Credit the original publisher and cite the release ID when sharing results.
+
+## Help improve the data
+
+| What you found | Where to share it |
+| --- | --- |
+| A wrong number or missing record | [Report a data problem](https://github.com/rss2086/openpipe-health-data/issues/new?template=data-problem.yml) with the table, release and public record ID |
+| A pipeline, API or MCP bug | [File a bug](https://github.com/rss2086/openpipe-health-data/issues/new?template=bug.yml) |
+| A question about a query | [Ask the community](https://github.com/rss2086/openpipe-health-data/discussions/categories/q-a) |
+| A source we should add | [Suggest a dataset](https://github.com/rss2086/openpipe-health-data/discussions/categories/ideas) |
+| A query, dashboard or tool you made | [Show what you built](https://github.com/rss2086/openpipe-health-data/discussions/categories/show-and-tell) |
+
+For account questions, email [support@openpipe.health](mailto:support@openpipe.health). Keep API keys, patient information and private records out of public posts.
+
+Openpipe Health is independent. The agencies that publish the source data do not endorse it.

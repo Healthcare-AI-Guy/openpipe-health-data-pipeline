@@ -1,0 +1,40 @@
+-- CDC PLACES: Local Data for Better Health (2025 release), County GIS-Friendly Format.
+-- One row per US county with model-based crude prevalence (%) among adults aged 18+ across
+-- chronic conditions, health risk behaviors, preventive services, disabilities, and social needs.
+SELECT
+  lpad(trim(CountyFIPS), 5, '0') AS county_fips,
+  upper(trim(StateAbbr)) AS state,
+  trim(CountyName) AS county_name,
+  TRY_CAST(replace(TotalPopulation, ',', '') AS INTEGER) AS total_population,
+  TRY_CAST(replace(TotalPop18plus, ',', '') AS INTEGER) AS adult_population,
+  TRY_CAST(nullif(trim(ACCESS2_CrudePrev), '') AS DOUBLE) AS uninsured_adult_pct,
+  TRY_CAST(nullif(trim(ARTHRITIS_CrudePrev), '') AS DOUBLE) AS arthritis_pct,
+  TRY_CAST(nullif(trim(BINGE_CrudePrev), '') AS DOUBLE) AS binge_drinking_pct,
+  TRY_CAST(nullif(trim(BPHIGH_CrudePrev), '') AS DOUBLE) AS hypertension_pct,
+  TRY_CAST(nullif(trim(BPMED_CrudePrev), '') AS DOUBLE) AS bp_medication_pct,
+  TRY_CAST(nullif(trim(CANCER_CrudePrev), '') AS DOUBLE) AS cancer_pct,
+  TRY_CAST(nullif(trim(CASTHMA_CrudePrev), '') AS DOUBLE) AS asthma_pct,
+  TRY_CAST(nullif(trim(CHD_CrudePrev), '') AS DOUBLE) AS coronary_heart_disease_pct,
+  TRY_CAST(nullif(trim(CHECKUP_CrudePrev), '') AS DOUBLE) AS annual_checkup_pct,
+  TRY_CAST(nullif(trim(CHOLSCREEN_CrudePrev), '') AS DOUBLE) AS cholesterol_screen_pct,
+  TRY_CAST(nullif(trim(COLON_SCREEN_CrudePrev), '') AS DOUBLE) AS colorectal_screen_pct,
+  TRY_CAST(nullif(trim(COPD_CrudePrev), '') AS DOUBLE) AS copd_pct,
+  TRY_CAST(nullif(trim(CSMOKING_CrudePrev), '') AS DOUBLE) AS smoking_pct,
+  TRY_CAST(nullif(trim(DENTAL_CrudePrev), '') AS DOUBLE) AS dental_visit_pct,
+  TRY_CAST(nullif(trim(DEPRESSION_CrudePrev), '') AS DOUBLE) AS depression_pct,
+  TRY_CAST(nullif(trim(DIABETES_CrudePrev), '') AS DOUBLE) AS diabetes_pct,
+  TRY_CAST(nullif(trim(DISABILITY_CrudePrev), '') AS DOUBLE) AS disability_pct,
+  TRY_CAST(nullif(trim(HIGHCHOL_CrudePrev), '') AS DOUBLE) AS high_cholesterol_pct,
+  TRY_CAST(nullif(trim(LPA_CrudePrev), '') AS DOUBLE) AS physical_inactivity_pct,
+  TRY_CAST(nullif(trim(MAMMOUSE_CrudePrev), '') AS DOUBLE) AS mammography_pct,
+  TRY_CAST(nullif(trim(MHLTH_CrudePrev), '') AS DOUBLE) AS poor_mental_health_pct,
+  TRY_CAST(nullif(trim(OBESITY_CrudePrev), '') AS DOUBLE) AS obesity_pct,
+  TRY_CAST(nullif(trim(PHLTH_CrudePrev), '') AS DOUBLE) AS poor_physical_health_pct,
+  TRY_CAST(nullif(trim(SLEEP_CrudePrev), '') AS DOUBLE) AS short_sleep_pct,
+  TRY_CAST(nullif(trim(STROKE_CrudePrev), '') AS DOUBLE) AS stroke_pct,
+  TRY_CAST(nullif(trim(FOODINSECU_CrudePrev), '') AS DOUBLE) AS food_insecurity_pct,
+  TRY_CAST(nullif(trim(HOUSINSECU_CrudePrev), '') AS DOUBLE) AS housing_insecurity_pct,
+  TRY_CAST(nullif(trim(LACKTRPT_CrudePrev), '') AS DOUBLE) AS lack_transportation_pct,
+  TRY_CAST(nullif(trim(LONELINESS_CrudePrev), '') AS DOUBLE) AS social_isolation_pct
+FROM read_csv('{{raw}}/cdc/places_county_2025.csv', header = true, all_varchar = true, delim = ',', quote = '"', escape = '"')
+WHERE length(trim(CountyFIPS)) = 5

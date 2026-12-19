@@ -1,0 +1,11 @@
+{
+  "name": "openpipe-health-data",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun pipeline/run.ts",
+    "snapshot": "bun pipeline/run.ts --snapshot"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.1"
+  }
+}

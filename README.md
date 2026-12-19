@@ -1,5 +1,7 @@
 # Openpipe Health Data
-<img width="1193" height="427" alt="Openpipe game scene with mascot, question block and pipe logo" src="https://github.com/user-attachments/assets/fce52240-4e18-49a6-87d3-ed984cc9cad1" />
+
+![Openpipe game: two to five coins](https://github.com/user-attachments/assets/01c57828-07d9-4539-b306-b24d0c926b65)
+
 
 
 **Open-source healthcare data infrastructure.** Build a warehouse with 92 million US healthcare records across 101 tables, or query individual files without an account.

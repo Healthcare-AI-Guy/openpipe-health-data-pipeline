@@ -1,4 +1,6 @@
 # Openpipe Health Data
+<img width="1193" height="427" alt="Openpipe game scene with mascot, question block and pipe logo" src="https://github.com/user-attachments/assets/fce52240-4e18-49a6-87d3-ed984cc9cad1" />
+
 
 **Open-source healthcare data infrastructure.** Build a warehouse with 92 million US healthcare records across 101 tables, or query individual files without an account.
 
@@ -11,8 +13,8 @@ We join hospital, clinician, ownership and Medicare records so you don’t have 
 Install [Bun](https://bun.sh/), Git, curl and unzip on Linux or macOS.
 
 ```sh
-git clone https://github.com/rss2086/openpipe-health-data.git
-cd openpipe-health-data
+git clone https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline.git
+cd openpipe-health-data-pipeline
 bun install --frozen-lockfile
 bun run snapshot
 ```
@@ -62,11 +64,11 @@ This query uses a [specific release](https://data.openpipe.health/releases/a485d
 
 | What you found | Where to share it |
 | --- | --- |
-| A wrong number or missing record | [Report a data problem](https://github.com/rss2086/openpipe-health-data/issues/new?template=data-problem.yml) with the table, release and public record ID |
-| A pipeline, API or MCP bug | [File a bug](https://github.com/rss2086/openpipe-health-data/issues/new?template=bug.yml) |
-| A question about a query | [Ask the community](https://github.com/rss2086/openpipe-health-data/discussions/categories/q-a) |
-| A source we should add | [Suggest a dataset](https://github.com/rss2086/openpipe-health-data/discussions/categories/ideas) |
-| A query, dashboard or tool you made | [Show what you built](https://github.com/rss2086/openpipe-health-data/discussions/categories/show-and-tell) |
+| A wrong number or missing record | [Report a data problem](https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline/issues/new?template=data-problem.yml) with the table, release and public record ID |
+| A pipeline, API or MCP bug | [File a bug](https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline/issues/new?template=bug.yml) |
+| A question about a query | [Ask the community](https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline/discussions/categories/q-a) |
+| A source we should add | [Suggest a dataset](https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline/discussions/categories/ideas) |
+| A query, dashboard or tool you made | [Show what you built](https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline/discussions/categories/show-and-tell) |
 
 For account questions, email [support@openpipe.health](mailto:support@openpipe.health). Keep API keys, patient information and private records out of public posts.
 

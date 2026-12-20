@@ -27,7 +27,7 @@ WITH cleaned AS (
       THEN left(regexp_replace(postal_code, '[^0-9]', '', 'g'), 5)
     END AS zip5,
     CASE WHEN length(trim(coalesce(country_code, ''))) = 2 THEN upper(trim(country_code)) END AS country_code
-  FROM read_ndjson('{{raw}}/fda/device_registrations.ndjson')
+  FROM read_ndjson('{{raw}}/fda/device_registrations.v2.ndjson')
 )
 SELECT
   row_number() OVER (ORDER BY registration_number NULLS LAST, product_code NULLS LAST, k_number NULLS LAST, proprietary_name NULLS LAST)::BIGINT AS id,

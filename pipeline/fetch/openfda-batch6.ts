@@ -66,7 +66,7 @@ const TASKS: Task[] = [
       third_party_flag: firstStr(r.third_party_flag),
       city: firstStr(r.city),
       state: firstStr(r.state),
-      postal_code: firstStr(r.postal_code ?? r.zip_code),
+      postal_code: firstStr(r.postal_code) ?? firstStr(r.zip_code),
       country_code: firstStr(r.country_code),
     }),
   },
@@ -130,7 +130,7 @@ const TASKS: Task[] = [
   },
   {
     name: "device_registrations",
-    out: join(OUT_DIR, "device_registrations.ndjson"),
+    out: join(OUT_DIR, "device_registrations.v2.ndjson"),
     urls: [
       "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0001-of-0002.json.zip",
       "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0002-of-0002.json.zip",
@@ -162,7 +162,7 @@ const TASKS: Task[] = [
         medical_specialty_description: firstStr(prod0?.openfda?.medical_specialty_description),
         city: firstStr(reg.city),
         state: firstStr(reg.state_code),
-        postal_code: firstStr(reg.postal_code ?? reg.zip_code),
+        postal_code: firstStr(reg.postal_code) ?? firstStr(reg.zip_code),
         country_code: firstStr(reg.iso_country_code),
       };
     },

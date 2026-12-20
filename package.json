@@ -3,6 +3,7 @@
   "license": "MIT",
   "scripts": {
     "build": "bun pipeline/run.ts",
+    "quality": "bun pipeline/quality.ts",
     "snapshot": "bun pipeline/run.ts --snapshot"
   },
   "dependencies": {

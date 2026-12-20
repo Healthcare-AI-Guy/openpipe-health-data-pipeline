@@ -8,7 +8,7 @@ SELECT
   nullif("Rndrng_Prvdr_Ent_Cd", '') AS entity_type,
   nullif(trim("Rndrng_Prvdr_City"), '') AS city,
   CASE WHEN length("Rndrng_Prvdr_State_Abrvtn") = 2 THEN "Rndrng_Prvdr_State_Abrvtn" END AS state,
-  CASE WHEN length("Rndrng_Prvdr_Zip5") = 5 THEN "Rndrng_Prvdr_Zip5" END AS zip5,
+  CASE WHEN "Rndrng_Prvdr_Cntry" = 'US' AND regexp_full_match("Rndrng_Prvdr_Zip5", '[0-9]{5}') THEN "Rndrng_Prvdr_Zip5" END AS zip5,
   nullif(trim("Rndrng_Prvdr_Type"), '') AS provider_type,
   TRY_CAST("Tot_HCPCS_Cds" AS INTEGER) AS tot_hcpcs_codes,
   TRY_CAST("Tot_Benes" AS INTEGER) AS tot_benes,

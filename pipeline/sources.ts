@@ -413,12 +413,17 @@ export const RAW: Record<string, Raw> = {
     url: "https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt",
     userAgent: CURL,
   },
+  openfda_registrations: {
+    file: "fda/device_registrations.v2.ndjson",
+    url: "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0001-of-0002.json.zip",
+    fetch: { script: "pipeline/fetch/openfda-batch6.ts" },
+  },
   openfda_batch6: {
     file: "fda/device_510k.ndjson",
     url: "https://api.fda.gov/download.json",
     fetch: {
       script: "pipeline/fetch/openfda-batch6.ts",
-      outputs: ["fda/device_recalls.ndjson", "fda/device_enforcement.ndjson", "fda/device_registrations.ndjson", "fda/drug_shortages.ndjson"],
+      outputs: ["fda/device_recalls.ndjson", "fda/device_enforcement.ndjson", "fda/drug_shortages.ndjson"],
     },
   },
 };
@@ -1523,9 +1528,9 @@ export const DATASETS: Dataset[] = [
     title: "FDA Medical Device Establishment Registrations and Device Listings",
     publisher: "FDA (openFDA)",
     url: "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0001-of-0002.json.zip",
-    version: "openFDA export 2026-12-07",
+    version: "openFDA export 2026-12-16",
     dataYear: 2026,
-    raw: ["openfda_batch6"],
+    raw: ["openfda_registrations"],
     gold: false,
     sort: "country_code, state, product_code, registration_number",
   }),

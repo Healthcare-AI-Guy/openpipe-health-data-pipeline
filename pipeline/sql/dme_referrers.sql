@@ -10,7 +10,7 @@ SELECT
   nullif(trim("Rfrg_Prvdr_Ent_Cd"), '') AS entity_type,
   nullif(trim("Rfrg_Prvdr_City"), '') AS city,
   CASE WHEN length("Rfrg_Prvdr_State_Abrvtn") = 2 THEN "Rfrg_Prvdr_State_Abrvtn" END AS state,
-  CASE WHEN length("Rfrg_Prvdr_Zip5") = 5 THEN "Rfrg_Prvdr_Zip5" END AS zip5,
+  CASE WHEN "Rfrg_Prvdr_Cntry" = 'US' AND regexp_full_match("Rfrg_Prvdr_Zip5", '[0-9]{5}') THEN "Rfrg_Prvdr_Zip5" END AS zip5,
   nullif(trim("Rfrg_Prvdr_Spclty_Desc"), '') AS specialty,
   TRY_CAST("Tot_Suplrs" AS INTEGER) AS tot_suppliers,
   TRY_CAST("Tot_Suplr_HCPCS_Cds" AS INTEGER) AS tot_hcpcs_codes,

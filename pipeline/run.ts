@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { toUtf8 } from "./encoding";
+import { checkQuality } from "./quality";
 import { LAKE_DERIVED } from "./lake-derived";
 import { BUILD_DATASETS, DATASETS, RAW, REFRESH_PINS, type Dataset } from "./sources";
 
@@ -224,4 +225,5 @@ for (const ds of selected) {
 }
 duck.closeSync();
 instance.closeSync();
+if (!snapshot) await checkQuality(PARQUET_DIR, selected.map(ds => ds.table));
 console.log(`Loaded ${selected.length} table(s) in ${warehouse}`);

@@ -75,9 +75,15 @@ This query uses a [specific release](https://data.openpipe.health/releases/395ce
 
 ## Sources and license
 
-The [MIT license](LICENSE) covers the pipeline code. Publishers retain their rights in the data. Cite the original source and release ID. Check the terms for your use and destination before redistribution, including in commercial products and APIs.
+Cite the original source and release ID. Check the terms for your use and destination before redistribution, including in commercial products and APIs.
 
-- **Procedure codes.** The [CMS data dictionary](https://data.cms.gov/sites/default/files/2025-03/bbb1e50e-5ba8-42ed-b072-18368b6f37f9/MUP_PHY_RY25_20250312_DD_PRV_SVC_508.pdf#page=2) identifies AMA content in HCPCS Level I codes and descriptions, including the descriptions used in `hcpcs`. CPT is a registered trademark of the American Medical Association. Review the [AMA licensing requirements](https://www.ama-assn.org/practice-management/cpt/cpt-licensing-frequently-asked-questions-faqs) for CPT data and derived products.
+### Third-party data rights
+
+Openpipe Health’s pipeline software is licensed under [MIT](LICENSE). Third-party datasets, classifications, terminology and associated descriptions remain subject to their respective owners’ intellectual property rights and licensing requirements.
+
+CPT® is a registered trademark of the American Medical Association. CPT content and the Health Care Provider Taxonomy Code Set are subject to separate licensing requirements. Openpipe Health does not grant independent sublicensing rights to these materials.
+
+- **Procedure codes.** The [CMS data dictionary](https://data.cms.gov/sites/default/files/2025-03/bbb1e50e-5ba8-42ed-b072-18368b6f37f9/MUP_PHY_RY25_20250312_DD_PRV_SVC_508.pdf#page=2) identifies AMA content in HCPCS Level I codes and descriptions, including the descriptions used in `hcpcs`. Review the [AMA licensing requirements](https://www.ama-assn.org/practice-management/cpt/cpt-licensing-frequently-asked-questions-faqs) for CPT data and derived products.
 - **Provider taxonomy.** The American Medical Association holds copyright in the Health Care Provider Taxonomy on behalf of NUCC. `nucc_taxonomy` and provider specialty fields use this code set. Preserve required notices and review the [distribution conditions](https://nucc.org/index.php/nucc-structure-mainmenu-36/contact-us-mainmenu-34?id=111) and [commercial license process](https://nucc.org/index.php/code-sets-mainmenu-41/provider-taxonomy-mainmenu-40).
 
 ## Help improve the data

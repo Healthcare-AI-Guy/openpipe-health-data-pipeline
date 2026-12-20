@@ -81,7 +81,9 @@ Cite the original source and release ID. Check the terms for your use and destin
 
 Openpipe Health’s pipeline software is licensed under [MIT](LICENSE). Third-party datasets, classifications, terminology and associated descriptions remain subject to their respective owners’ intellectual property rights and licensing requirements.
 
-CPT® is a registered trademark of the American Medical Association. CPT content and the Health Care Provider Taxonomy Code Set are subject to separate licensing requirements. Openpipe Health does not grant independent sublicensing rights to these materials.
+Openpipe Health is an independent healthcare data platform. Procedure identifiers and associated utilization statistics are derived from publicly available CMS datasets for informational and analytical purposes. Openpipe Health is neither affiliated with nor endorsed by the American Medical Association or CMS. CPT® is a registered trademark of the American Medical Association. No rights to proprietary terminology are granted or implied.
+
+CPT content and the Health Care Provider Taxonomy Code Set are subject to separate licensing requirements. Openpipe Health does not grant independent sublicensing rights to these materials.
 
 - **Procedure codes.** The [CMS data dictionary](https://data.cms.gov/sites/default/files/2025-03/bbb1e50e-5ba8-42ed-b072-18368b6f37f9/MUP_PHY_RY25_20250312_DD_PRV_SVC_508.pdf#page=2) identifies AMA content in HCPCS Level I codes and descriptions, including the descriptions used in `hcpcs`. Review the [AMA licensing requirements](https://www.ama-assn.org/practice-management/cpt/cpt-licensing-frequently-asked-questions-faqs) for CPT data and derived products.
 - **Provider taxonomy.** The American Medical Association holds copyright in the Health Care Provider Taxonomy on behalf of NUCC. `nucc_taxonomy` and provider specialty fields use this code set. Preserve required notices and review the [distribution conditions](https://nucc.org/index.php/nucc-structure-mainmenu-36/contact-us-mainmenu-34?id=111) and [commercial license process](https://nucc.org/index.php/code-sets-mainmenu-41/provider-taxonomy-mainmenu-40).
@@ -99,5 +101,3 @@ See the [contribution guide](CONTRIBUTING.md) for tests and the [security policy
 | A query, dashboard or tool you made | [Show what you built](https://github.com/Healthcare-AI-Guy/openpipe-health-data-pipeline/discussions/categories/show-and-tell) |
 
 For account questions, email [support@openpipe.health](mailto:support@openpipe.health). Keep API keys, patient information and private records out of public posts.
-
-Openpipe Health is independent. The agencies that publish the source data do not endorse it.

@@ -7,7 +7,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSy
 import { dirname, join, resolve } from "node:path";
 import { toUtf8 } from "./encoding";
 import { LAKE_DERIVED } from "./lake-derived";
-import { DATASETS, RAW, REFRESH_PINS, type Dataset } from "./sources";
+import { BUILD_DATASETS, DATASETS, RAW, REFRESH_PINS, type Dataset } from "./sources";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DATA = resolve(process.env.PIPELINE_DATA_DIR ?? join(ROOT, ".data"));
@@ -197,7 +197,7 @@ if (!snapshot) {
     if (wanted.has(ds.table)) for (const table of ds.after ?? []) wanted.add(table);
   }
 }
-const selected = DATASETS.filter(ds => wanted.has(ds.table));
+const selected = (snapshot ? DATASETS : BUILD_DATASETS).filter(ds => wanted.has(ds.table));
 const useRelease = (ds: Dataset) => snapshot || (ds.raw.includes("irs990_hospitals") && !process.env.PHILANTHROPIA_HOSPITALS);
 mkdirSync(PARQUET_DIR, { recursive: true });
 const published = selected.some(useRelease) ? await release() : null;
@@ -216,7 +216,11 @@ for (const ds of selected) {
     const rows = await transform(duck, ds);
     log(ds.table, `built ${rows.toLocaleString()} rows`);
   }
+  const source = useRelease(ds)
+    ? published!.manifest.files.find(f => f.file === `${ds.table}.parquet`).source_release
+    : { publisher: ds.publisher, url: ds.url, version: ds.version, data_year: ds.dataYear };
   await duck.run(`CREATE OR REPLACE VIEW "${ds.table}" AS SELECT * FROM read_parquet('${sqlPath(parquetPath(ds))}')`);
+  await duck.run(`COMMENT ON VIEW "${ds.table}" IS '${sqlPath(JSON.stringify(source))}'`);
 }
 duck.closeSync();
 instance.closeSync();

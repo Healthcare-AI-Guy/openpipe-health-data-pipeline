@@ -389,8 +389,8 @@ export const RAW: Record<string, Raw> = {
   hrsa_hpsa_mh: { file: "hrsa/hpsa_mh.csv", url: "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv", userAgent: CURL },
   hrsa_hpsa_dh: { file: "hrsa/hpsa_dh.csv", url: "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv", userAgent: CURL },
   hrsa_mua: { file: "hrsa/mua.csv", url: "https://data.hrsa.gov/DataDownload/DD_Files/MUA_DET.csv", userAgent: CURL },
-  cdc_places_county: { file: "cdc/places_county_2025.csv", url: "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv", userAgent: CURL },
-  cdc_places_zcta: { file: "cdc/places_zcta_2025.csv", url: "https://data.cdc.gov/api/v3/views/kee5-23sr/export.csv", userAgent: CURL },
+  cdc_places_county: { file: "cdc/places_county_2025.csv", url: "https://data.cdc.gov/api/views/i46a-9kgh/rows.csv?accessType=DOWNLOAD", userAgent: CURL },
+  cdc_places_zcta: { file: "cdc/places_zcta_2025.csv", url: "https://data.cdc.gov/api/views/kee5-23sr/rows.csv?accessType=DOWNLOAD", userAgent: CURL },
   census_acs_2024: {
     file: "census/acs_2024_5yr_county.csv",
     url: "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
@@ -426,6 +426,8 @@ export const RAW: Record<string, Raw> = {
 // Optional source overrides. The URLs above are the original pins.
 export type RefreshPin = { url: string; released?: string; period?: string; originalPeriod?: string };
 export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
+  "cdc_places_county": { "url": "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv" },
+  "cdc_places_zcta": { "url": "https://data.cdc.gov/api/v3/views/kee5-23sr/export.csv" },
   "facility_affiliation": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/b7c4080ae144663e43353a9c35cd3f53_1796422520/Facility_Affiliation.csv",
     "released": "2026-12-04"
@@ -460,7 +462,6 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   }
 } /* end refresh pins */;
 export const ORIGINAL_RAW_URLS = Object.fromEntries(Object.entries(RAW).map(([key, raw]) => [key, raw.url]));
-for (const [key, pin] of Object.entries(REFRESH_PINS)) RAW[key].url = pin.url;
 
 const d = (x: Dataset) => x;
 
@@ -1532,9 +1533,12 @@ export const DATASETS: Dataset[] = [
   }),
 ];
 
+for (const [key, pin] of Object.entries(REFRESH_PINS)) RAW[key].url = pin.url;
+export const BUILD_DATASETS = DATASETS.map(dataset => ({ ...dataset }));
+
 // Carry release provenance through tables built from other Parquet files.
 const sourceKeys = new Map<string, Set<string>>();
-for (const dataset of DATASETS) {
+for (const dataset of BUILD_DATASETS) {
   const keys = new Set(dataset.raw);
   for (const parent of dataset.after ?? []) {
     for (const key of sourceKeys.get(parent) ?? []) keys.add(key);
@@ -1542,12 +1546,15 @@ for (const dataset of DATASETS) {
   sourceKeys.set(dataset.table, keys);
   const updates = [...keys].sort().filter((key) => REFRESH_PINS[key]);
   if (!updates.length) continue;
-  const primary = updates.map((key) => REFRESH_PINS[key]).find((pin) => pin.url === dataset.url);
+  const primaryKey = updates.find((key) => ORIGINAL_RAW_URLS[key] === dataset.url);
+  const primary = primaryKey ? REFRESH_PINS[primaryKey] : undefined;
+  if (primary) dataset.url = primary.url;
   const periodYear = (period?: string) => Number(period?.match(/^\d{4}/)?.[0]);
   if (primary && dataset.dataYear === periodYear(primary.originalPeriod) && periodYear(primary.period)) {
     dataset.dataYear = periodYear(primary.period);
   }
   if (dataset.released && primary?.released) dataset.released = primary.released.slice(0, 10);
+  if (!updates.some(key => REFRESH_PINS[key].released || REFRESH_PINS[key].period)) continue;
   dataset.version += ` | CMS refresh: ${updates.map((key) => {
     const pin = REFRESH_PINS[key];
     return `${key} ${[pin.period, pin.released, pin.url].filter(Boolean).join(" ")}`;

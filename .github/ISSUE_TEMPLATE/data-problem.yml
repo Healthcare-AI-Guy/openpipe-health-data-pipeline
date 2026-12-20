@@ -1,11 +1,14 @@
 name: Data problem
 description: A number, row or dataset looks wrong or is missing
-labels: [data]
+labels: [bug]
 body:
   - type: input
     id: table
     attributes: { label: Table or endpoint, placeholder: "e.g. hospital_financials or /api/hospitals/:ccn" }
     validations: { required: true }
+  - type: input
+    id: release
+    attributes: { label: Release ID or source date, description: "For snapshots, use data_version from the manifest." }
   - type: textarea
     id: what
     attributes: { label: What looks wrong, description: "Include the IDs (NPI, CCN) and what you expected. Link the source if you have it." }

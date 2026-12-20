@@ -1,7 +1,10 @@
 -- One row per hospital CCN: PECOS enrollment (identity, type flags) + latest cost report (size, financials) + owners.
-WITH enr AS (
+WITH enrollments AS (
   SELECT * FROM read_csv('{{raw}}/hospital_enrollments.csv', header = true, all_varchar = true)
   WHERE "CCN" IS NOT NULL AND trim("CCN") <> ''
+),
+enr AS (
+  SELECT * FROM enrollments
   QUALIFY row_number() OVER (PARTITION BY lpad("CCN", 6, '0') ORDER BY "ENROLLMENT ID") = 1
 ),
 cost AS (
@@ -12,15 +15,19 @@ cost AS (
 ),
 own AS (
   SELECT
-    "ENROLLMENT ID" AS enrollment_id,
+    e.ccn,
     CAST(count(*) AS INTEGER) AS owner_count,
     bool_or("PRIVATE EQUITY COMPANY - OWNER" = 'Y') AS has_pe,
     -- Largest party that actually holds equity; use the CMS owner ID to break equal stakes.
     arg_max(
-      coalesce(nullif("ORGANIZATION NAME - OWNER", ''), trim(concat_ws(' ', "FIRST NAME - OWNER", "LAST NAME - OWNER"))),
-      TRY_CAST("PERCENTAGE OWNERSHIP" AS DOUBLE) ORDER BY "ASSOCIATE ID - OWNER"
+      coalesce(nullif("ORGANIZATION NAME - OWNER", ''), nullif(trim(concat_ws(' ', "FIRST NAME - OWNER", "LAST NAME - OWNER")), ''), 'UNKNOWN'),
+      TRY_CAST("PERCENTAGE OWNERSHIP" AS DOUBLE) ORDER BY "ASSOCIATE ID - OWNER", "ROLE CODE - OWNER", "ENROLLMENT ID", o
     ) FILTER (WHERE TRY_CAST("PERCENTAGE OWNERSHIP" AS DOUBLE) > 0) AS top_owner
-  FROM read_csv('{{raw}}/hospital_owners.csv', header = true, all_varchar = true)
+  FROM read_csv('{{raw}}/hospital_owners.csv', header = true, all_varchar = true) o
+  JOIN (
+    SELECT "ENROLLMENT ID", lpad("CCN", 6, '0') AS ccn FROM enrollments
+    QUALIFY row_number() OVER (PARTITION BY "ENROLLMENT ID" ORDER BY "CCN") = 1
+  ) e USING ("ENROLLMENT ID")
   GROUP BY 1
 )
 SELECT
@@ -55,7 +62,7 @@ SELECT
   own.top_owner
 FROM enr
 FULL OUTER JOIN cost ON cost.ccn = lpad(enr."CCN", 6, '0')
-LEFT JOIN own ON own.enrollment_id = enr."ENROLLMENT ID"
+LEFT JOIN own ON own.ccn = lpad(enr."CCN", 6, '0')
 WHERE coalesce(enr."CCN", cost.ccn) IS NOT NULL
 -- A CCN can carry more than one PECOS enrollment; keep the one with a cost report.
 QUALIFY row_number() OVER (PARTITION BY coalesce(lpad(enr."CCN", 6, '0'), cost.ccn) ORDER BY cost."Number of Beds" IS NULL, enr."ENROLLMENT ID") = 1

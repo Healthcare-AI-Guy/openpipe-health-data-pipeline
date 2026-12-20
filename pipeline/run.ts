@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { toUtf8 } from "./encoding";
-import { checkQuality } from "./quality";
+import { checkQuality, npiMacro } from "./quality";
 import { LAKE_DERIVED } from "./lake-derived";
 import { BUILD_DATASETS, DATASETS, RAW, REFRESH_PINS, type Dataset } from "./sources";
 
@@ -209,6 +209,7 @@ const instance = await DuckDBInstance.create(warehouse, {
   temp_directory: join(DATA, "duckdb-tmp"),
 });
 const duck = await instance.connect();
+await duck.run(npiMacro);
 for (const ds of selected) {
   if (useRelease(ds)) {
     await download(ds);

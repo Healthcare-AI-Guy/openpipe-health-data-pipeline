@@ -17,6 +17,6 @@ SELECT
   CASE "Eligible to Order and Refer" WHEN 'Y' THEN true WHEN 'N' THEN false END AS can_order_and_refer,
   CAST(try_strptime("Last Updated", '%Y-%m-%d') AS DATE) AS last_updated,
   CAST(count(*) OVER (PARTITION BY "NPI") AS SMALLINT) AS affidavits
-FROM read_csv('{{raw}}/optouts.csv', header = true, all_varchar = true)
-WHERE TRY_CAST("NPI" AS BIGINT) IS NOT NULL
-QUALIFY row_number() OVER (PARTITION BY "NPI" ORDER BY "Optout Effective Date" DESC, "Optout End Date" DESC, "State Code", "First Line Street Address") = 1
+FROM read_csv('{{raw}}/optouts.csv', header = true, all_varchar = true) o
+WHERE valid_npi(TRY_CAST("NPI" AS BIGINT))
+QUALIFY row_number() OVER (PARTITION BY "NPI" ORDER BY "Optout Effective Date" DESC, "Optout End Date" DESC, "State Code", "First Line Street Address", "Last Updated" DESC, o) = 1

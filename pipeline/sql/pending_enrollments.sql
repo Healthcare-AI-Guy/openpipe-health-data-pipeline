@@ -17,7 +17,7 @@ WITH listed AS (
 ),
 dedup AS (
   SELECT * FROM listed
-  WHERE npi IS NOT NULL
+  WHERE valid_npi(npi)
   QUALIFY row_number() OVER (PARTITION BY npi, provider_class ORDER BY last_name, first_name) = 1
 ),
 billed AS (

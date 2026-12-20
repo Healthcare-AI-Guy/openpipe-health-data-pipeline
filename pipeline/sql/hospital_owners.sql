@@ -2,11 +2,11 @@
 WITH enr AS (
   SELECT "ENROLLMENT ID" AS enrollment_id, lpad("CCN", 6, '0') AS ccn
   FROM read_csv('{{raw}}/hospital_enrollments.csv', header = true, all_varchar = true)
-  WHERE "CCN" IS NOT NULL AND "CCN" <> ''
+  WHERE "CCN" IS NOT NULL AND trim("CCN") <> ''
   QUALIFY row_number() OVER (PARTITION BY "ENROLLMENT ID" ORDER BY "CCN") = 1
 )
 SELECT
-  row_number() OVER (ORDER BY enr.ccn, o."ASSOCIATE ID - OWNER", o."ROLE CODE - OWNER") AS id,
+  row_number() OVER (ORDER BY enr.ccn, o."ASSOCIATE ID - OWNER", o."ROLE CODE - OWNER", o."ENROLLMENT ID", o) AS id,
   enr.ccn,
   coalesce(nullif(o."ORGANIZATION NAME - OWNER", ''),
            nullif(trim(concat_ws(' ', o."FIRST NAME - OWNER", o."LAST NAME - OWNER")), ''), 'UNKNOWN') AS owner_name,

@@ -2,9 +2,7 @@
 
 ![Openpipe game: two to five coins](https://github.com/user-attachments/assets/01c57828-07d9-4539-b306-b24d0c926b65)
 
-
-
-**Open-source healthcare data infrastructure.** Build a warehouse with 106.9 million US healthcare records across 108 tables, or query individual files without an account.
+**Open-source healthcare data pipeline.** Build a warehouse with 106.9 million US healthcare records across 108 tables, or query individual files without an account.
 
 We join hospital, clinician, ownership and Medicare records so you don’t have to scrape CMS. Every table has a [SQL query](pipeline/sql) and a [source definition](pipeline/sources.ts). Run them locally, change the joins or use our free hosted API with your own app or AI agent.
 
@@ -36,7 +34,24 @@ The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checks
 
 A full source build uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space for raw files and intermediate results. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
 
+### Data quality
+
+Run `bun run quality` on a complete build to verify keys, types, ownership summaries and relationships. The report in `.data/parquet/quality.json` distinguishes required joins from partial coverage.
+
+The December 20 snapshot pinned above predates these corrections. A source rebuild aggregates ownership records across every enrollment for a hospital and uses the CMS owner ID to resolve equal stakes. Facilities keep their rows with invalid NPIs set to NULL. Opt-outs and pending enrollments require valid NPIs, so rows with invalid keys and their related signals are excluded. Historical snapshots preserve their original data and can fail the stricter checks.
+
+### Rebuild the five Form 990 tables
+
 By default the build downloads all five verified IRS Form 990 tables, including `hospital_990_filings`, which identifies each return and its Schedule H coverage. To rebuild them locally, set `PHILANTHROPIA_HOSPITALS` to the directory containing the [four base extracts](pipeline/fetch/irs990-hospitals.ts) and `hospital_990_filings.parquet`. If the filings file is missing, the pipeline derives it from the full Philanthropia data directory. The upstream IRS XML parser is separate.
+
+The release candidate includes `openpipe-irs-inputs-2026-12-20.zip` as a separate input bundle. It contains the five intermediate extracts used by the SQL. To reproduce the transformations without a Philanthropia checkout, run these commands from the repository root with the bundle in that directory.
+
+```sh
+echo "17f601bd0468eb877a9d5da826a9744267d4df70c3aa0816dd57a874a3aa67db  openpipe-irs-inputs-2026-12-20.zip" | shasum -a 256 -c -
+unzip openpipe-irs-inputs-2026-12-20.zip -d .data/irs-inputs
+PHILANTHROPIA_HOSPITALS="$PWD/.data/irs-inputs" PIPELINE_DATA_DIR="$PWD/.data/irs-rebuild" \
+  bun run build --only hospital_990,hospital_990_people,hospital_990_bonds,hospital_990_facilities,hospital_990_filings
+```
 
 ## Which Texas hospitals reported the most beds?
 
@@ -60,9 +75,14 @@ This query uses a [specific release](https://data.openpipe.health/releases/395ce
 
 ## Sources and license
 
-[MIT](LICENSE) covers the pipeline code. Each dataset retains its publisher’s terms. Credit the original publisher and cite the release ID when sharing results.
+The [MIT license](LICENSE) covers the pipeline code. Publishers retain their rights in the data. Cite the original source and release ID. Check the terms for your use and destination before redistribution, including in commercial products and APIs.
+
+- **Procedure codes.** The [CMS data dictionary](https://data.cms.gov/sites/default/files/2025-03/bbb1e50e-5ba8-42ed-b072-18368b6f37f9/MUP_PHY_RY25_20250312_DD_PRV_SVC_508.pdf#page=2) identifies AMA content in HCPCS Level I codes and descriptions, including the descriptions used in `hcpcs`. CPT is a registered trademark of the American Medical Association. Review the [AMA licensing requirements](https://www.ama-assn.org/practice-management/cpt/cpt-licensing-frequently-asked-questions-faqs) for CPT data and derived products.
+- **Provider taxonomy.** The American Medical Association holds copyright in the Health Care Provider Taxonomy on behalf of NUCC. `nucc_taxonomy` and provider specialty fields use this code set. Preserve required notices and review the [distribution conditions](https://nucc.org/index.php/nucc-structure-mainmenu-36/contact-us-mainmenu-34?id=111) and [commercial license process](https://nucc.org/index.php/code-sets-mainmenu-41/provider-taxonomy-mainmenu-40).
 
 ## Help improve the data
+
+See the [contribution guide](CONTRIBUTING.md) for tests and the [security policy](SECURITY.md) for confidential reports.
 
 | What you found | Where to share it |
 | --- | --- |

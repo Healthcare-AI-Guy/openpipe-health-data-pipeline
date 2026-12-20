@@ -18,6 +18,10 @@ const required = new Set([
   "hospital_owners.hospitals", "facility_owners.facilities", "medicare_service.hcpcs",
 ]);
 
+const digits = Array.from({length: 10}, (_, i) => `((n // ${10 ** i}) % 10)`);
+const sum = digits.map((d, i) => i % 2 ? `(2 * ${d} - if(${d} > 4, 9, 0))` : d).join(" + ");
+export const npiMacro = `CREATE TEMP MACRO valid_npi(n) AS (n BETWEEN 1000000000 AND 2999999999 AND (24 + ${sum}) % 10 = 0)`;
+
 export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?? ".data", "parquet"), only = schema.map(t => t.name)) {
   const instance = await DuckDBInstance.create(":memory:", { threads: "4", memory_limit: "4GB" });
   const db = await instance.connect();
@@ -25,6 +29,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
   const tables = [];
   const lookups = [];
   try {
+    await db.run(npiMacro);
     for (const t of schema.filter(t => only.includes(t.name))) {
       const table = t.name;
       const key = t.primaryKey.length ? t.primaryKey : naturalKeys.get(table);
@@ -49,11 +54,10 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
         if (type === "DOUBLE") invalid.push(`NOT isfinite(${field})`);
         if (type === "VARCHAR") invalid.push(`${field} = ''`);
         if (["npi", "buyer_npi", "seller_npi"].includes(name)) {
-          const digits = Array.from({length: 10}, (_, i) => `((${field} // ${10 ** i}) % 10)`);
-          const sum = digits.map((d, i) => i % 2 ? `(2 * ${d} - if(${d} > 4, 9, 0))` : d).join(" + ");
-          stats.push(`countif(${field} NOT BETWEEN 1000000000 AND 2999999999 OR (24 + ${sum}) % 10 <> 0) AS invalid_${name}`);
+          stats.push(`countif(NOT valid_npi(${field})) AS invalid_${name}`);
         }
       }
+      if (table === "signals") invalid.push("entity_type IN ('clinician','organization') AND valid_npi(try_cast(entity_id AS BIGINT)) IS NOT TRUE");
       if (table === "npi_registry") invalid.push("status NOT IN ('active','deactivated') OR (status = 'active') <> (entity_type IS NOT NULL) OR (status = 'deactivated' AND deactivation_date IS NULL) OR reactivation_date < deactivation_date");
       if (table === "provider_history") {
         const names = "medicare_name, partd_name, dme_referrer_name, dme_supplier_name";
@@ -79,7 +83,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       assert(Number(s.total) > 0 && !s.invalid, `${table} has ${s.total} rows and ${s.invalid} invalid records`);
       if (table === "hospital_990_filings") assert.equal(s.filings, s.total, "Duplicate IRS return");
       if (table === "fda_device_registrations") assert(s.us_rows, "Missing US device listings");
-      if (["providers", "npi_registry", "provider_history"].includes(table)) assert(!s.invalid_npi, "Invalid registry NPI");
+      for (const field of ["npi", "buyer_npi", "seller_npi"]) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
       const duplicate = await rows(`SELECT 1 FROM "${table}" GROUP BY ${key.join(", ")} HAVING count(*) > 1 LIMIT 1`);
       assert(!duplicate.length, `Duplicate ${table} key (${key.join(", ")})`);
       tables.push({ table, key, ...Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Number(v)])) });
@@ -106,6 +110,15 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       const mismatch = await rows(`SELECT 1 FROM (SELECT * FROM npi_registry WHERE status = 'active') r FULL JOIN providers p USING (npi)
         WHERE p.entity_type IS DISTINCT FROM r.entity_type OR p.enumeration_date IS DISTINCT FROM r.enumeration_date LIMIT 1`);
       assert(!mismatch.length, "Active registry differs from providers");
+    }
+    if (only.includes("hospitals") && only.includes("hospital_owners")) {
+      const mismatch = await rows(`SELECT h.ccn FROM hospitals h LEFT JOIN (
+        SELECT ccn, count(*) AS n, bool_or(is_private_equity) AS pe,
+          arg_max(owner_name, pct_ownership ORDER BY id) FILTER (WHERE pct_ownership > 0) AS top_owner
+        FROM hospital_owners GROUP BY ccn
+      ) o USING (ccn) WHERE h.owner_count IS DISTINCT FROM o.n OR h.has_private_equity_owner IS DISTINCT FROM o.pe
+        OR h.top_owner IS DISTINCT FROM o.top_owner LIMIT 1`);
+      assert(!mismatch.length, "Hospital ownership summary disagrees with disclosures");
     }
     if (only.includes("hospital_990_filings") && only.includes("hospital_990")) {
       const mismatch = await rows(`SELECT 1 FROM hospital_990_filings f LEFT JOIN hospital_990 h USING (ein, tax_year)

@@ -174,7 +174,7 @@ own AS (
     coalesce(bool_or(is_private_equity), false) AS has_private_equity_owner,
     coalesce(bool_or(is_reit), false) AS has_reit_owner,
     -- Largest party that actually holds equity; officers and directors report 0%.
-    arg_max(owner_name, pct_ownership) FILTER (WHERE pct_ownership > 0) AS top_owner
+    arg_max(owner_name, pct_ownership ORDER BY owner_name) FILTER (WHERE pct_ownership > 0) AS top_owner
   FROM read_parquet('{{parquet}}/facility_owners.parquet')
   GROUP BY 1
 ),
@@ -279,7 +279,7 @@ SELECT
   f.facility_type,
   f.hospital_ccn,
   f.fqhc_facility_id,
-  f.npi,
+  CASE WHEN valid_npi(f.npi) THEN f.npi END AS npi,
   upper(trim(f.name)) AS name,
   upper(f.legal_name) AS legal_name,
   nullif(upper(trim(f.address)), '') AS address,

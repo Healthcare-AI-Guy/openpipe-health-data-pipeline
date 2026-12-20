@@ -452,6 +452,18 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/66ff9a21c3865eb52b08ea5815f29f39_1796076323/Long-Term_Care_Hospital-Provider_Data_Dec2026.csv",
     "released": "2026-11-09"
   },
+  "pending_physicians": {
+    "url": "https://data.cms.gov/sites/default/files/2026-12/b3c1b3b0-360e-4432-ae59-9ebe9713de38/PendingInitialLandTsPhysicians_20261210.csv",
+    "released": "2026-12-11",
+    "period": "2026-12-05",
+    "originalPeriod": "2026-11-28"
+  },
+  "pending_non_physicians": {
+    "url": "https://data.cms.gov/sites/default/files/2026-12/0e1861d3-6ee5-49de-adc3-52bfe6ae18c3/PendingInitialLandTsNonPhysicians_20261210.csv",
+    "released": "2026-12-11",
+    "period": "2026-12-05",
+    "originalPeriod": "2026-11-28"
+  },
   "dme_supplier_locations": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/3b76abb9b6f610373563b5ef08bb0d81_1797120947/Medical-Equipment-Suppliers.csv",
     "released": "2026-12-13"
@@ -459,6 +471,12 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   "dac_ndf": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/52c3f098d7e56028a298fd297cb0b38d_1796422519/DAC_NationalDownloadableFile.csv",
     "released": "2026-12-04"
+  },
+  "risk_nh_chain_performance": {
+    "url": "https://data.cms.gov/sites/default/files/2026-11/8e2096f7-e02e-493b-b206-4bb5fe918f85/Chain_Performance_20261209.csv",
+    "released": "2026-12-09",
+    "period": "2026-11-30",
+    "originalPeriod": "2026-10-31"
   }
 } /* end refresh pins */;
 export const ORIGINAL_RAW_URLS = Object.fromEntries(Object.entries(RAW).map(([key, raw]) => [key, raw.url]));
@@ -1538,7 +1556,7 @@ export const BUILD_DATASETS = DATASETS.map(dataset => ({ ...dataset }));
 
 // Carry release provenance through tables built from other Parquet files.
 const sourceKeys = new Map<string, Set<string>>();
-for (const dataset of BUILD_DATASETS) {
+for (const [i, dataset] of BUILD_DATASETS.entries()) {
   const keys = new Set(dataset.raw);
   for (const parent of dataset.after ?? []) {
     for (const key of sourceKeys.get(parent) ?? []) keys.add(key);
@@ -1559,4 +1577,5 @@ for (const dataset of BUILD_DATASETS) {
     const pin = REFRESH_PINS[key];
     return `${key} ${[pin.period, pin.released, pin.url].filter(Boolean).join(" ")}`;
   }).join("; ")}`;
+  DATASETS[i] = { ...dataset };
 }

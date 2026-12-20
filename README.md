@@ -28,11 +28,11 @@ Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read th
 | Goal | Command |
 | --- | --- |
 | Join enrollment, cost reports and ownership from CMS with [hospitals.sql](pipeline/sql/hospitals.sql) | `bun run build --only hospitals` |
-| Reproduce the homepage release | `bun run snapshot --only hospitals --release a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d` |
+| Reproduce the homepage release | `bun run snapshot --only hospitals --release a2d7d16a861a0c4808876dec4e2da5e98edf5c29335e8b58a3367cd760c022f9` |
 | Rebuild selected tables and their dependencies | `bun run build --only hospitals,hospital_quality` |
 | Process all sources | `bun run build` |
 
-The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d/manifest.json) records the source, version, file size, row count and checksum for each file. Two additional files index Part D prescriptions. The 101 views cover the primary tables.
+The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/a2d7d16a861a0c4808876dec4e2da5e98edf5c29335e8b58a3367cd760c022f9/manifest.json) records the source, version, file size, row count and checksum for each file. Two additional files index Part D prescriptions. The 101 views cover the primary tables.
 
 A full source build uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space for raw files and intermediate results. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
 
@@ -46,7 +46,7 @@ Paste this into [DuckDB](https://duckdb.org/) to query the [homepage example](ht
 
 ```sql
 SELECT name, city, beds, fiscal_year_end, ccn
-FROM read_parquet('https://data.openpipe.health/releases/a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d/hospitals.parquet')
+FROM read_parquet('https://data.openpipe.health/releases/a2d7d16a861a0c4808876dec4e2da5e98edf5c29335e8b58a3367cd760c022f9/hospitals.parquet')
 WHERE state = 'TX' AND beds IS NOT NULL
 ORDER BY beds DESC, ccn
 LIMIT 5;
@@ -56,7 +56,7 @@ The first result is Methodist Hospital in San Antonio, with 1,863 beds for the f
 
 ## Check the source
 
-This query uses a [specific release](https://data.openpipe.health/releases/a485df02e2a42886fd0338291093b243cf4c45508863e9570720495e84cbe98d/manifest.json) so you can reproduce the result. For newer data, start with [latest.json](https://data.openpipe.health/latest.json). Each manifest lists the original publisher, source URL, version, row count and SHA-256 checksum for each file. Check the publisher’s terms before reusing a dataset.
+This query uses a [specific release](https://data.openpipe.health/releases/a2d7d16a861a0c4808876dec4e2da5e98edf5c29335e8b58a3367cd760c022f9/manifest.json) so you can reproduce the result. For newer data, start with [latest.json](https://data.openpipe.health/latest.json). Each manifest lists the original publisher, source URL, version, row count and SHA-256 checksum for each file. Check the publisher’s terms before reusing a dataset.
 
 ## Sources and license
 

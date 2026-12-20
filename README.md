@@ -32,11 +32,11 @@ Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read th
 | Rebuild selected tables and their dependencies | `bun run build --only hospitals,hospital_quality` |
 | Process all sources | `bun run build` |
 
-The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/manifest.json) records the source, version, file size, row count and checksum for each file. Two additional files index Part D prescriptions. The 101 views cover the primary tables.
+The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/manifest.json) records the source, version, file size, row count and checksum for each file. DuckDB creates one view for each of the 108 primary tables. Two additional files index Part D prescriptions.
 
 A full source build uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space for raw files and intermediate results. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
 
-Four Form 990 tables use hospital extracts prepared by Philanthropia. Set `PHILANTHROPIA_HOSPITALS` to the directory containing the [four input files](pipeline/fetch/irs990-hospitals.ts) to run their SQL. Otherwise the build downloads the four verified Openpipe tables. The upstream IRS XML parser is separate.
+By default the build downloads all five verified IRS Form 990 tables, including `hospital_990_filings`, which identifies each return and its Schedule H coverage. To rebuild them locally, set `PHILANTHROPIA_HOSPITALS` to the directory containing the [four base extracts](pipeline/fetch/irs990-hospitals.ts) and `hospital_990_filings.parquet`. If the filings file is missing, the pipeline derives it from the full Philanthropia data directory. The upstream IRS XML parser is separate.
 
 ## Which Texas hospitals reported the most beds?
 

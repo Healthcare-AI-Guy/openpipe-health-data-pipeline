@@ -7,6 +7,11 @@ import { relationships } from "./relationships";
 const schema = tables.map(t => ({ ...t, columns: Object.entries(t.columns).map(([name, type]) => ({ name, type, nullable: !t.required.includes(name) })) }));
 const naturalKeys = new Map([["ma_plans", ["contract_id", "plan_id"]], ["rollup_medicaid_drug_state", ["state", "year", "brand_name", "generic_name"]]]);
 const required = new Set([
+  "providers.npi_registry", "nppes_locations.npi_registry", "organization_aliases.npi_registry", "provider_endpoints.npi_registry",
+  "medicare_provider.provider_history", "medicare_service.provider_history", "partd_provider.provider_history", "partd_drug.provider_history",
+  "dme_referrers.provider_history", "dme_referrer_services.provider_history", "dme_suppliers.provider_history", "dme_supplier_services.provider_history",
+  "dme_referrer_services.dme_hcpcs", "dme_supplier_services.dme_hcpcs",
+  "hospital_990_people.hospital_990", "hospital_990_people.hospital_990_filings", "hospital_990.hospital_990_filings",
   "ma_enrollment_county.ma_plans", "medicare_service.medicare_provider", "partd_drug.partd_provider",
   "dme_supplier_services.dme_suppliers", "dme_referrer_services.dme_referrers", "provider_wrvus.medicare_provider",
   "group_members.groups", "trial_sites.trials", "trial_investigators.trials", "aco_participants.acos",
@@ -49,14 +54,32 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
           stats.push(`countif(${field} NOT BETWEEN 1000000000 AND 2999999999 OR (24 + ${sum}) % 10 <> 0) AS invalid_${name}`);
         }
       }
+      if (table === "npi_registry") invalid.push("status NOT IN ('active','deactivated') OR (status = 'active') <> (entity_type IS NOT NULL) OR (status = 'deactivated' AND deactivation_date IS NULL) OR reactivation_date < deactivation_date");
+      if (table === "provider_history") {
+        const names = "medicare_name, partd_name, dme_referrer_name, dme_supplier_name";
+        invalid.push(`coalesce(${names}) IS NULL OR entity_type NOT IN ('I','O') OR name_conflict <> (least(${names}) <> greatest(${names}))`);
+        stats.push("countif(name_conflict) AS name_conflicts");
+      }
+      if (table === "dme_hcpcs") invalid.push("NOT regexp_full_match(hcpcs_code, '[A-Z][0-9]{4}') OR year(added_date) > year OR year(termination_date) < year OR termination_date < added_date");
+      if (table === "organization_aliases") invalid.push("name_type NOT IN ('3','4','5')");
+      if (table === "provider_endpoints" || table === "nppes_locations") {
+        invalid.push("source_rows < 1");
+        stats.push("sum(source_rows) AS source_rows");
+        if (table === "provider_endpoints") stats.push("countif(NOT format_matches) AS format_mismatches");
+      }
+      if (table === "hospital_990_filings") {
+        invalid.push("form NOT IN ('990','990EZ') OR (has_schedule_h AND form <> '990')");
+        stats.push("count(distinct object_id) AS filings", "countif(has_schedule_h) AS schedule_h");
+      }
       if (table === "fda_device_registrations") {
         stats.push("countif(country_code = 'US') AS us_rows");
         invalid.push("country_code = 'US' AND zip5 IS NULL");
       }
       const [s] = await rows(`SELECT ${stats.join(", ")}, countif(${invalid.join(" OR ")}) AS invalid FROM "${table}"`);
       assert(Number(s.total) > 0 && !s.invalid, `${table} has ${s.total} rows and ${s.invalid} invalid records`);
+      if (table === "hospital_990_filings") assert.equal(s.filings, s.total, "Duplicate IRS return");
       if (table === "fda_device_registrations") assert(s.us_rows, "Missing US device listings");
-      if (table === "providers") assert(!s.invalid_npi, "Invalid registry NPI");
+      if (["providers", "npi_registry", "provider_history"].includes(table)) assert(!s.invalid_npi, "Invalid registry NPI");
       const duplicate = await rows(`SELECT 1 FROM "${table}" GROUP BY ${key.join(", ")} HAVING count(*) > 1 LIMIT 1`);
       assert(!duplicate.length, `Duplicate ${table} key (${key.join(", ")})`);
       tables.push({ table, key, ...Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Number(v)])) });
@@ -67,14 +90,27 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       const name = child + "." + parent;
       assert.deepEqual(columns, tables.find(t => t.table === parent)?.key, "Incomplete parent key on " + on);
       const complete = fields.map(k => `${child}.${k} IS NOT NULL`).join(" AND ");
+      const identity = parent === "provider_history" && ["medicare", "partd", "dme_referrer", "dme_supplier"].find(prefix => child.startsWith(prefix));
       const [s] = await rows(`SELECT count(*) AS total, countif(${complete}) AS populated, count(${parent}.${columns[0]}) AS matches
+        ${identity ? ", count(provider_history." + identity + "_name) AS names" : ""}
         FROM "${child}" LEFT JOIN "${parent}" ON ${on} WHERE ${scope || "true"}`);
       const [base] = await rows(`SELECT count(*) AS n FROM "${child}" WHERE ${scope || "true"}`);
       assert.equal(s.total, base.n, "Row multiplication on " + on);
+      if (identity) assert.equal(s.names, base.n, "Missing historical name for " + child);
       if (s.populated) assert(s.matches, "No matching keys on " + on);
       const unmatched = Number(s.populated) - Number(s.matches);
       if (required.has(name)) assert.equal(s.matches, base.n, "Missing parent on " + on);
       lookups.push({ child, parent, on, required: required.has(name), rows: Number(base.n), populated: Number(s.populated), matched: Number(s.matches), unmatched });
+    }
+    if (only.includes("npi_registry") && only.includes("providers")) {
+      const mismatch = await rows(`SELECT 1 FROM (SELECT * FROM npi_registry WHERE status = 'active') r FULL JOIN providers p USING (npi)
+        WHERE p.entity_type IS DISTINCT FROM r.entity_type OR p.enumeration_date IS DISTINCT FROM r.enumeration_date LIMIT 1`);
+      assert(!mismatch.length, "Active registry differs from providers");
+    }
+    if (only.includes("hospital_990_filings") && only.includes("hospital_990")) {
+      const mismatch = await rows(`SELECT 1 FROM hospital_990_filings f LEFT JOIN hospital_990 h USING (ein, tax_year)
+        WHERE h.ein IS NULL OR (NOT has_schedule_h AND (community_benefit_net IS NOT NULL OR charity_care_net IS NOT NULL OR has_written_fap IS NOT NULL)) LIMIT 1`);
+      assert(!mismatch.length, "Incorrect filing or Schedule H attribution");
     }
     if (only.includes("ma_enrollment_county") && only.includes("ma_plans")) {
       const mismatches = await rows(`SELECT 1 FROM ma_plans p LEFT JOIN (

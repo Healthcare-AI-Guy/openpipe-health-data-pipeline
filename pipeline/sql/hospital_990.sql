@@ -48,3 +48,11 @@ SELECT
 FROM read_parquet('{{raw}}/irs990/hospital_990.parquet')
 WHERE tax_year IS NOT NULL
 QUALIFY row_number() OVER (PARTITION BY ein, tax_year ORDER BY tax_period_end DESC) = 1
+UNION ALL BY NAME
+SELECT ein, tax_year, period_end, name,
+  revenue::BIGINT AS revenue, expenses::BIGINT AS expenses, surplus::BIGINT AS surplus,
+  CASE WHEN revenue > 0 THEN round(surplus / revenue, 4) END AS total_margin,
+  total_assets_eoy::BIGINT AS total_assets, liabilities_eoy::BIGINT AS liabilities, net_assets_eoy::BIGINT AS net_assets,
+  cash_and_savings_eoy::BIGINT AS cash_and_savings, employees::INTEGER AS employees, officer_comp::BIGINT AS officer_comp
+FROM read_parquet('{{raw}}/irs990/hospital_990_filings.parquet')
+WHERE NOT has_schedule_h

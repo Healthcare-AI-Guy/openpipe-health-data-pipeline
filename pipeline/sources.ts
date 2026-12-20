@@ -69,7 +69,14 @@ export const RAW: Record<string, Raw> = {
   nppes: {
     file: "nppes.zip",
     url: "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2026_V2.zip",
-    extract: { member: "npidata_pfile_*[0-9].csv", to: "nppes/npidata.csv" },
+    extract: ["npidata", "pl", "othername", "endpoint"].map(name => ({
+      member: name + "_pfile_*[0-9].csv", to: "nppes/" + name + ".csv",
+    })),
+  },
+  hcpcs_level_ii: {
+    file: "hcpcs/october-2024.zip",
+    url: "https://www.cms.gov/files/zip/october-2024-alpha-numeric-hcpcs-file.zip",
+    extract: { member: "HCPC2024_OCT_ANWEB_v2.txt", to: "hcpcs/2024.txt" },
   },
   nucc: { file: "nucc_taxonomy.csv", url: "https://www.nucc.org/images/stories/CSV/nucc_taxonomy_261.csv" },
   medicare_provider: {
@@ -381,7 +388,7 @@ export const RAW: Record<string, Raw> = {
     url: "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
     fetch: {
       script: "pipeline/fetch/irs990-hospitals.ts",
-      outputs: ["irs990/hospital_990_facilities.parquet", "irs990/hospital_990_bonds.parquet", "irs990/hospital_990_people.parquet"],
+      outputs: ["irs990/hospital_990_facilities.parquet", "irs990/hospital_990_bonds.parquet", "irs990/hospital_990_people.parquet", "irs990/hospital_990_filings.parquet"],
     },
   },
   // ---------- batch 6: HRSA shortage areas, CDC PLACES, Census ACS & ZCTA crosswalk, FDA devices & drug shortages ----------
@@ -612,6 +619,15 @@ export const DATASETS: Dataset[] = [
     bulk: true,
     sort: "state, specialty",
   }),
+  ...[
+    ["npi_registry", "NPPES active and deactivated NPIs with registry dates"],
+    ["nppes_locations", "NPPES secondary practice locations"],
+    ["organization_aliases", "NPPES other organization names"],
+    ["provider_endpoints", "NPPES electronic endpoints and affiliations"],
+  ].map(([table, title]) => d({
+    table, title, publisher: "CMS", url: RAW.nppes.url, version: "November 2026 V2",
+    dataYear: 2026, raw: ["nppes"], gold: false, sort: "npi",
+  })),
   d({
     table: "partd_drug",
     title: "Medicare Part D Prescribers, by Provider and Drug",
@@ -1122,6 +1138,20 @@ export const DATASETS: Dataset[] = [
     sort: "hcpcs_code, state",
   }),
   d({
+    table: "provider_history",
+    title: "Provider identities as reported in Medicare Part B, Part D and DME files",
+    publisher: "CMS", url: RAW.partd_provider.url, version: "Medicare utilization 2024",
+    dataYear: 2024, raw: ["partd_provider"], after: ["medicare_provider", "dme_referrers", "dme_suppliers"],
+    gold: false, sort: "npi, year",
+  }),
+  d({
+    table: "dme_hcpcs",
+    title: "HCPCS Level II codes reported in Medicare equipment claims",
+    publisher: "CMS", url: RAW.hcpcs_level_ii.url, version: "October 2024 ANWEB v2",
+    dataYear: 2024, raw: ["hcpcs_level_ii"], after: ["dme_referrer_services", "dme_supplier_services"],
+    gold: false, sort: "hcpcs_code, year",
+  }),
+  d({
     table: "optouts",
     title: "Opt Out Affidavits",
     publisher: "CMS",
@@ -1226,11 +1256,18 @@ export const DATASETS: Dataset[] = [
   }),
   // ---------- IRS Form 990: nonprofit hospitals ----------
   d({
+    table: "hospital_990_filings",
+    title: "IRS return identifiers, forms and Schedule H coverage for nonprofit hospital filers",
+    publisher: "Internal Revenue Service (e-file returns)", url: RAW.irs990_hospitals.url,
+    version: "TEOS e-file batches through 2026_TEOS_XML_10A", dataYear: 2024,
+    raw: ["irs990_hospitals"], gold: false, sort: "ein, tax_year",
+  }),
+  d({
     table: "hospital_990",
-    title: "IRS Form 990 and Schedule H: nonprofit hospital finances and community benefit",
+    title: "IRS Form 990 and 990-EZ: nonprofit hospital finances and Schedule H community benefit",
     publisher: "Internal Revenue Service (e-file returns)",
     url: RAW.irs990_hospitals.url,
-    version: "TEOS e-file batches through 2026_TEOS_XML_10A (tax years 2016 to 2025)",
+    version: "TEOS e-file batches through 2026_TEOS_XML_10A (990 and 990-EZ, tax years 2016 to 2025)",
     dataYear: 2024,
     raw: ["irs990_hospitals"],
     sort: "ein, tax_year",
@@ -1247,7 +1284,7 @@ export const DATASETS: Dataset[] = [
   }),
   d({
     table: "hospital_990_people",
-    title: "IRS Form 990 Part VII: officers, directors, key and highest-paid employees of nonprofit hospitals",
+    title: "IRS Forms 990 and 990-EZ: officers, directors, key and highest-paid employees of nonprofit hospitals",
     publisher: "Internal Revenue Service (e-file returns)",
     url: RAW.irs990_hospitals.url,
     version: "TEOS e-file batches through 2026_TEOS_XML_10A (tax years 2016 to 2025)",

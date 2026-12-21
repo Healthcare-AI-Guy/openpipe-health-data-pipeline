@@ -997,6 +997,18 @@ export const DATASETS: Dataset[] = [
     dataYear: 2026, raw: ["nppes"], gold: false, sort: "npi",
   })),
   d({
+    table: "provider_domains",
+    title: "Provider web domains, derived from NPPES electronic endpoints",
+    publisher: "Openpipe Health (derived from CMS)",
+    url: RAW.nppes.url,
+    version: "November 2026 V2",
+    dataYear: 2026,
+    raw: [],
+    after: ["provider_endpoints", "providers"],
+    gold: false,
+    sort: "registrable_domain, npi",
+  }),
+  d({
     table: "partd_drug",
     title: "Medicare Part D Prescribers, by Provider and Drug",
     publisher: "CMS",

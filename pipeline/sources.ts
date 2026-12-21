@@ -806,8 +806,12 @@ export const RAW: Record<string, Raw> = {
 // Optional source overrides. The URLs above are the original pins.
 export type RefreshPin = { url: string; released?: string; period?: string; originalPeriod?: string };
 export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
-  "cdc_places_county": { "url": "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv" },
-  "cdc_places_zcta": { "url": "https://data.cdc.gov/api/v3/views/kee5-23sr/export.csv" },
+  "cdc_places_county": {
+    "url": "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv"
+  },
+  "cdc_places_zcta": {
+    "url": "https://data.cdc.gov/api/v3/views/kee5-23sr/export.csv"
+  },
   "facility_affiliation": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/b7c4080ae144663e43353a9c35cd3f53_1796422520/Facility_Affiliation.csv",
     "released": "2026-12-04"
@@ -845,8 +849,8 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
     "originalPeriod": "2026-11-28"
   },
   "dme_supplier_locations": {
-    "url": "https://data.cms.gov/provider-data/sites/default/files/resources/3b76abb9b6f610373563b5ef08bb0d81_1797120947/Medical-Equipment-Suppliers.csv",
-    "released": "2026-12-13"
+    "url": "https://data.cms.gov/provider-data/sites/default/files/resources/3b76abb9b6f610373563b5ef08bb0d81_1797725729/Medical-Equipment-Suppliers.csv",
+    "released": "2026-12-20"
   },
   "dac_ndf": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/52c3f098d7e56028a298fd297cb0b38d_1796422519/DAC_NationalDownloadableFile.csv",
@@ -857,6 +861,36 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
     "released": "2026-12-09",
     "period": "2026-11-30",
     "originalPeriod": "2026-10-31"
+  },
+  "optouts": {
+    "url": "https://data.cms.gov/sites/default/files/2026-12/896ed3c0-35f1-40b7-a331-5b0b95e4496d/Opt_Out_List_October2026_v2.csv",
+    "released": "2026-12-07",
+    "period": "2026-10-31",
+    "originalPeriod": "2026-10-31"
+  },
+  "risk_leie": {
+    "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+    "period": "retrieved 2026-12-21T22:26:30.321Z"
+  },
+  "fac_hrsa_sites": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "period": "retrieved 2026-12-21T22:26:30.321Z"
+  },
+  "hrsa_hpsa_pc": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "period": "retrieved 2026-12-21T22:26:30.321Z"
+  },
+  "hrsa_hpsa_mh": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "period": "retrieved 2026-12-21T22:26:30.321Z"
+  },
+  "hrsa_hpsa_dh": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "period": "retrieved 2026-12-21T22:26:30.321Z"
+  },
+  "risk_ocr_breaches": {
+    "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+    "period": "retrieved 2026-12-21T22:26:30.321Z"
   }
 } /* end refresh pins */;
 export const ORIGINAL_RAW_URLS = Object.fromEntries(Object.entries(RAW).map(([key, raw]) => [key, raw.url]));

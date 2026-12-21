@@ -10,6 +10,7 @@ if (!process.env.HRSA_340B_EXPORT) {
   try {
     const page = await browser.newPage();
     await page.goto("https://340bopais.hrsa.gov/Reports");
+    await page.waitForTimeout(3500); // The report button appears before Blazor attaches its click handler.
     const download = page.waitForEvent("download", { timeout: 120000 });
     await page.getByRole("button", { name: "Covered Entity Daily Export (JSON)", exact: true }).click();
     await (await download).saveAs(zip);

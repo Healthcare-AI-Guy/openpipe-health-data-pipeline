@@ -2,7 +2,7 @@
 WITH enr AS (
   SELECT "ENROLLMENT ID" AS enrollment_id, lpad("CCN", 6, '0') AS ccn
   FROM read_csv('{{raw}}/hospital_enrollments.csv', header = true, all_varchar = true)
-  WHERE "CCN" IS NOT NULL AND trim("CCN") <> ''
+  WHERE length("CCN") BETWEEN 1 AND 6
   QUALIFY row_number() OVER (PARTITION BY "ENROLLMENT ID" ORDER BY "CCN") = 1
 )
 SELECT

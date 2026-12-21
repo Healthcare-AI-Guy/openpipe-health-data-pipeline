@@ -1,0 +1,2 @@
+SELECT id AS npd_plan_id, split_part(unnest(network).reference,'/',2) AS network_id
+FROM read_json('{{raw}}/npd/05-InsurancePlan.ndjson.zst', format='newline_delimited', columns={'id': 'VARCHAR', 'status': 'VARCHAR', 'period': 'STRUCT("start" VARCHAR,"end" VARCHAR)', 'type': 'STRUCT(text VARCHAR)[]', 'name': 'VARCHAR', 'identifier': 'STRUCT(system VARCHAR,value VARCHAR)[]', 'network': 'STRUCT(reference VARCHAR)[]', 'ownedBy': 'STRUCT(reference VARCHAR)', 'alias': 'VARCHAR[]'})

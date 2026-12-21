@@ -7,6 +7,11 @@ import { relationships } from "./relationships";
 const schema = tables.map(t => ({ ...t, columns: Object.entries(t.columns).map(([name, type]) => ({ name, type, nullable: !t.required.includes(name) })) }));
 const naturalKeys = new Map([["ma_plans", ["contract_id", "plan_id"]], ["rollup_medicaid_drug_state", ["state", "year", "brand_name", "generic_name"]]]);
 const required = new Set([
+  "npd_affiliations.npd_organizations", "npd_practices.npd_organizations", "npd_network_members.npd_organizations", "npd_plans.npd_organizations",
+  "npd_service_locations.npd_locations", "npd_service_networks.npd_organizations", "npd_plan_networks.npd_organizations",
+  "facility_addresses.facility_enrollments", "facility_npi_links.facility_enrollments", "facility_npi_links.hospitals", "facility_npi_links.facilities",
+  "npd_network_members.npd_providers", "npd_affiliations.npd_providers", "npd_practices.npd_providers", "npd_fhir_links.npd_providers",
+  "npd_fhir_links.npd_fhir_endpoints", "npd_service_networks.npd_services", "npd_service_locations.npd_services", "npd_plan_networks.npd_plans",
   "pubmed_coauthors.providers", "marketplace_providers.marketplace_plans", "benefit_advisers.employer_health_plans", "hospital_rates.hospitals",
   "covered_entity_npis.covered_entities", "practice_labs.groups", "practice_labs.clinical_labs", "provider_changes.providers",
   "providers.npi_registry", "nppes_locations.npi_registry", "organization_aliases.npi_registry", "provider_endpoints.npi_registry",

@@ -32,7 +32,7 @@ Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read th
 
 The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/manifest.json) records the source, version, file size, row count and checksum for each file. DuckDB creates one view for each of the 108 primary tables. Two additional files index Part D prescriptions.
 
-The current source build covers 126 tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
+The current source build covers 142 tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
 
 ### Data quality
 

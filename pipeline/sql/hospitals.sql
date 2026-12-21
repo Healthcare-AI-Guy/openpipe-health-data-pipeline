@@ -1,7 +1,7 @@
 -- One row per hospital CCN: PECOS enrollment (identity, type flags) + latest cost report (size, financials) + owners.
 WITH enrollments AS (
   SELECT * FROM read_csv('{{raw}}/hospital_enrollments.csv', header = true, all_varchar = true)
-  WHERE "CCN" IS NOT NULL AND trim("CCN") <> ''
+  WHERE length("CCN") BETWEEN 1 AND 6
 ),
 enr AS (
   SELECT * FROM enrollments
@@ -10,6 +10,7 @@ enr AS (
 cost AS (
   SELECT *, lpad("Provider CCN", 6, '0') AS ccn
   FROM read_csv('{{raw}}/hospital_cost_report.csv', header = true, all_varchar = true)
+  WHERE length("Provider CCN") BETWEEN 1 AND 6
   QUALIFY row_number() OVER (PARTITION BY lpad("Provider CCN", 6, '0')
     ORDER BY try_strptime("Fiscal Year End Date", '%m/%d/%Y') DESC NULLS LAST) = 1
 ),

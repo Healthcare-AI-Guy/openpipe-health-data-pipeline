@@ -1,0 +1,2 @@
+SELECT DISTINCT id AS service_id, split_part(unnest(list_filter(extension, lambda e: ends_with(e.url,'/base-ext-network-reference'))).valueReference.reference,'/',2) AS network_id
+FROM read_json('{{raw}}/npd/04-HealthcareService.ndjson.zst', format='newline_delimited', columns={'id': 'VARCHAR', 'active': 'BOOLEAN', 'location': 'STRUCT(reference VARCHAR)[]', 'extension': 'STRUCT(url VARCHAR,valueReference STRUCT(reference VARCHAR))[]', 'specialty': 'STRUCT(text VARCHAR)[]', 'name': 'VARCHAR', 'providedBy': 'STRUCT(reference VARCHAR)'}) WHERE active

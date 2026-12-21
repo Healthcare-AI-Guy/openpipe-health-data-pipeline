@@ -53,6 +53,20 @@ export const relationships = [
   ["marketplace_plans", "year, plan_id", "marketplace_providers"],
   ["employer_health_plans", "filing_id", "benefit_advisers"],
   ["covered_entities", "entity_id", "covered_entity_npis"],
+  ["providers", "npi", "facility_enrollments facility_npi_links"],
+  ["providers", "npi", "npd_providers", "npi", "npd_providers.registry_type = npd_providers.entity_type"],
+  ["facility_enrollments", "enrollment_id", "facility_addresses"],
+  ["facility_enrollments", "enrollment_id", "facility_npi_links", "enrollment_id", "facility_npi_links.enrollment_id IS NOT NULL"],
+  ["hospitals", "ccn", "facility_npi_links", "facility_id", "facility_npi_links.facility_type = 'hospital' AND facility_npi_links.in_directory"],
+  ["facilities", "facility_id", "facility_npi_links", "facility_id", "facility_npi_links.facility_type <> 'hospital' AND facility_npi_links.in_directory"],
+  ["npd_providers", "npi, entity_type", "npd_network_members npd_affiliations npd_practices npd_fhir_links"],
+  ["npd_organizations", "organization_id", "npd_providers npd_locations npd_fhir_endpoints npd_services npd_affiliations npd_practices"],
+  ["npd_organizations", "organization_id", "npd_network_members npd_service_networks npd_plan_networks", "network_id"],
+  ["npd_organizations", "organization_id", "npd_plans", "payer_id"],
+  ["npd_services", "service_id", "npd_service_networks npd_service_locations"],
+  ["npd_locations", "location_id", "npd_service_locations npd_practices"],
+  ["npd_plans", "npd_plan_id", "npd_plan_networks"],
+  ["npd_fhir_endpoints", "endpoint_id", "npd_fhir_links"],
 ].flatMap(([parent, key, children, foreign = key, scope]) => children.split(" ").map(child => {
   const fields = foreign.split(", ");
   const columns = key.split(", ");

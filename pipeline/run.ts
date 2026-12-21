@@ -111,6 +111,11 @@ function renderSql(ds: Dataset, source = `sql/${ds.table}.sql`) {
       return `'${path.replaceAll("'", "''")}'`;
     }).join(", "))
     .replaceAll("{{parquet}}", sqlPath(PARQUET_DIR))
+    .replaceAll("{{month_1}}", (REFRESH_PINS.reassignment_10?.period ?? "2026-10").slice(0,7) + "-01")
+    .replaceAll("{{month_2}}", (REFRESH_PINS.reassignment_11?.period ?? "2026-11").slice(0,7) + "-01")
+    .replaceAll("{{month_3}}", (REFRESH_PINS.reassignment?.period ?? "2026-12").slice(0,7) + "-01")
+    .replaceAll("{{npi_before}}", REFRESH_PINS.nppes_previous?.period ?? "2026-11-02")
+    .replaceAll("{{npi_after}}", REFRESH_PINS.nppes_dec?.period ?? "2026-12-13")
     .replaceAll("{{year}}", String(ds.dataYear))
     .replaceAll("{{released}}", ds.released ?? "")
     .replaceAll("{{primary_taxonomy}}", primaryTaxonomy());

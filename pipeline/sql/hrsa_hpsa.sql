@@ -23,7 +23,11 @@ WITH raw_hpsa AS (
         THEN left(trim("HPSA Geography Identification Number"), 5) END
     ) AS county_fips,
     nullif(trim("HPSA Name"), '') AS hpsa_name,
-    nullif(trim("Designation Type"), '') AS designation_type,
+    CASE trim("Designation Type")
+      WHEN 'HPSA Geographic' THEN 'Geographic HPSA'
+      WHEN 'HPSA Geographic High Needs' THEN 'High Needs Geographic HPSA'
+      ELSE nullif(trim("Designation Type"), '')
+    END AS designation_type,
     nullif(trim("HPSA Population Type"), '') AS population_type,
     CASE lower(trim("HPSA Status"))
       WHEN 'designated' THEN 'designated'

@@ -376,6 +376,7 @@ export const RAW: Record<string, Raw> = {
   service_2023: { file: "medicare_service_2023.csv", url: "https://data.cms.gov/sites/default/files/2025-04/e3f823f8-db5b-4cc7-ba04-e7ae92b99757/MUP_PHY_R25_P05_V20_D23_Prov_Svc.csv" },
   reassignment_10: { file: "legacy_reassignment_10.csv", url: "https://data.cms.gov/sites/default/files/2026-09/349c54ed-ea8e-4342-9468-31f25033da0d/revalidation_group_reassignment_pa_xref.csv", utf8Copy: "reassignment_10.csv" },
   reassignment_11: { file: "reassignment_11.csv", url: "https://data.cms.gov/sites/default/files/2026-11/5c295827-b56c-428f-81d6-0c673e3cc866/revalidation_group_reassignment_pa_xref.csv" },
+  nppes_previous: { file: "npi_previous.zip", url: "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2026_V2.zip", extract: { member: "npidata_pfile_*[0-9].csv", to: "npidata_previous.csv" } },
   nppes_dec: { file: "npi_dec.zip", url: "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2026_V2.zip", extract: { member: "npidata_pfile_*[0-9].csv", to: "npidata_dec.csv" } },
   lantern_endpoints: { file: "lantern_ep.csv", url: "https://lantern.healthit.gov/api/daily/download" },
   lantern: { file: "lantern_org.csv", url: "https://lantern.healthit.gov/api/organizations/v1" },
@@ -1877,7 +1878,7 @@ export const DATASETS: Dataset[] = [
     title: "Health Professional Shortage Areas (HPSA): Primary Care, Mental Health and Dental Health",
     publisher: "HRSA",
     url: RAW.hrsa_hpsa_pc.url,
-    version: "HRSA Data Warehouse daily download, 2026-12-08",
+    version: "HRSA daily county designations",
     dataYear: 2026,
     raw: ["hrsa_hpsa_pc", "hrsa_hpsa_mh", "hrsa_hpsa_dh"],
     sort: "state, discipline, county_fips, hpsa_id",
@@ -1990,13 +1991,13 @@ export const DATASETS: Dataset[] = [
   }),
   d({
     table: "group_changes", title: "Monthly additions and removals in Medicare group reassignments",
-    publisher: "CMS", url: "https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/revalidation-reassignment-list", version: "October–December 2026", dataYear: 2026,
+    publisher: "CMS", url: "https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/revalidation-reassignment-list", version: "Three monthly reassignment files", dataYear: 2026,
     raw: ["reassignment_10", "reassignment_11", "reassignment"], gold: false, sort: "npi, as_of",
   }),
   d({
     table: "provider_changes", title: "Primary practice address and authorized official changes",
-    publisher: "CMS", url: RAW.nppes_dec.url, version: "NPPES V2 November–December 2026", dataYear: 2026,
-    raw: ["nppes_dec"], after: ["providers", "org_officials"], gold: false, sort: "npi",
+    publisher: "CMS", url: RAW.nppes_dec.url, version: "Consecutive NPPES V2 files", dataYear: 2026,
+    raw: ["nppes_previous", "nppes_dec"], gold: false, sort: "npi",
   }),
   d({
     table: "practice_ehr", title: "Organizations and certified FHIR API developers with practice matches",
@@ -2197,7 +2198,10 @@ for (const [i, dataset] of BUILD_DATASETS.entries()) {
   }
   if (dataset.released && primary?.released) dataset.released = primary.released.slice(0, 10);
   if (!updates.some(key => REFRESH_PINS[key].released || REFRESH_PINS[key].period)) continue;
-  dataset.version += ` | CMS refresh: ${updates.map((key) => {
+  const moving = updates.filter(key => REFRESH_PINS[key].period?.startsWith("retrieved "));
+  if (moving.length) dataset.version += " | " + moving.map(key => REFRESH_PINS[key].period).sort().at(-1);
+  const dated = updates.filter(key => !moving.includes(key));
+  if (dated.length) dataset.version += ` | CMS refresh: ${dated.map((key) => {
     const pin = REFRESH_PINS[key];
     return `${key} ${[pin.period, pin.released, pin.url].filter(Boolean).join(" ")}`;
   }).join("; ")}`;

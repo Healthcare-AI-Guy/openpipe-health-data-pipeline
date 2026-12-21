@@ -198,10 +198,11 @@ if (!snapshot) {
     if (wanted.has(ds.table)) for (const table of ds.after ?? []) wanted.add(table);
   }
 }
-const selected = (snapshot ? DATASETS : BUILD_DATASETS).filter(ds => wanted.has(ds.table));
+let selected = (snapshot ? DATASETS : BUILD_DATASETS).filter(ds => wanted.has(ds.table));
 const useRelease = (ds: Dataset) => snapshot || (ds.raw.includes("irs990_hospitals") && !process.env.PHILANTHROPIA_HOSPITALS);
 mkdirSync(PARQUET_DIR, { recursive: true });
 const published = selected.some(useRelease) ? await release() : null;
+if (snapshot && !only) selected = selected.filter(ds => published!.manifest.files.some(f => f.file === `${ds.table}.parquet`));
 const warehouse = join(DATA, "openpipe.duckdb");
 const instance = await DuckDBInstance.create(warehouse, {
   threads: process.env.PIPELINE_THREADS ?? "4",

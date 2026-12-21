@@ -171,8 +171,9 @@ own AS (
   SELECT
     facility_id AS id,
     CAST(count(*) AS INTEGER) AS owner_count,
-    coalesce(bool_or(is_private_equity), false) AS has_private_equity_owner,
-    coalesce(bool_or(is_reit), false) AS has_reit_owner,
+    CASE WHEN bool_or(facility_type<>'ambulatory_surgery_center') THEN coalesce(bool_or(is_private_equity), false) END AS has_private_equity_owner,
+    CASE WHEN bool_or(facility_type<>'ambulatory_surgery_center') THEN coalesce(bool_or(is_reit), false) END AS has_reit_owner,
+    max(owner_name) FILTER (WHERE role='OWNER/LICENSEE') AS licensee,
     -- Largest party that actually holds equity; officers and directors report 0%.
     arg_max(owner_name, pct_ownership ORDER BY owner_name) FILTER (WHERE pct_ownership > 0) AS top_owner
   FROM read_parquet('{{parquet}}/facility_owners.parquet')
@@ -281,7 +282,7 @@ SELECT
   f.fqhc_facility_id,
   CASE WHEN valid_npi(f.npi) THEN f.npi END AS npi,
   upper(trim(f.name)) AS name,
-  upper(f.legal_name) AS legal_name,
+  upper(coalesce(f.legal_name, own.licensee)) AS legal_name,
   nullif(upper(trim(f.address)), '') AS address,
   upper(trim(f.city)) AS city,
   CASE WHEN regexp_full_match(upper(trim(f.state)), '[A-Z]{2}') THEN upper(trim(f.state)) END AS state,

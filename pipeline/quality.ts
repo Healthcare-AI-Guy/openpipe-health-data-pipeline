@@ -7,6 +7,8 @@ import { relationships } from "./relationships";
 const schema = tables.map(t => ({ ...t, columns: Object.entries(t.columns).map(([name, type]) => ({ name, type, nullable: !t.required.includes(name) })) }));
 const naturalKeys = new Map([["ma_plans", ["contract_id", "plan_id"]], ["rollup_medicaid_drug_state", ["state", "year", "brand_name", "generic_name"]]]);
 const required = new Set([
+  "pubmed_coauthors.providers", "marketplace_providers.marketplace_plans", "benefit_advisers.employer_health_plans", "hospital_rates.hospitals",
+  "covered_entity_npis.covered_entities", "practice_labs.groups", "practice_labs.clinical_labs", "provider_changes.providers",
   "providers.npi_registry", "nppes_locations.npi_registry", "organization_aliases.npi_registry", "provider_endpoints.npi_registry",
   "medicare_provider.provider_history", "medicare_service.provider_history", "partd_provider.provider_history", "partd_drug.provider_history",
   "dme_referrers.provider_history", "dme_referrer_services.provider_history", "dme_suppliers.provider_history", "dme_supplier_services.provider_history",
@@ -53,7 +55,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
         if (name === "zip5") invalid.push(`NOT regexp_full_match(${field}, '[0-9]{5}')`);
         if (type === "DOUBLE") invalid.push(`NOT isfinite(${field})`);
         if (type === "VARCHAR") invalid.push(`${field} = ''`);
-        if (["npi", "buyer_npi", "seller_npi"].includes(name)) {
+        if (["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"].includes(name)) {
           stats.push(`countif(NOT valid_npi(${field})) AS invalid_${name}`);
         }
       }
@@ -83,7 +85,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       assert(Number(s.total) > 0 && !s.invalid, `${table} has ${s.total} rows and ${s.invalid} invalid records`);
       if (table === "hospital_990_filings") assert.equal(s.filings, s.total, "Duplicate IRS return");
       if (table === "fda_device_registrations") assert(s.us_rows, "Missing US device listings");
-      for (const field of ["npi", "buyer_npi", "seller_npi"]) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
+      for (const field of ["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"]) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
       const duplicate = await rows(`SELECT 1 FROM "${table}" GROUP BY ${key.join(", ")} HAVING count(*) > 1 LIMIT 1`);
       assert(!duplicate.length, `Duplicate ${table} key (${key.join(", ")})`);
       tables.push({ table, key, ...Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Number(v)])) });

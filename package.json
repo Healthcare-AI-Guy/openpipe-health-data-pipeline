@@ -7,6 +7,7 @@
     "snapshot": "bun pipeline/run.ts --snapshot"
   },
   "dependencies": {
-    "@duckdb/node-api": "2.0.1-r.1"
+    "@duckdb/node-api": "2.0.1-r.1",
+    "playwright-core": "1.66.0"
   }
 }

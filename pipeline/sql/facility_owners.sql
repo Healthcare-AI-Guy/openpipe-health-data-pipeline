@@ -93,10 +93,32 @@ care_compare AS (
   WHERE "CMS Certification Number (CCN)" NOT IN (SELECT facility_id FROM pecos WHERE facility_type = 'nursing_home')
     AND nullif(trim("Owner Name"), '') IS NOT NULL
 ),
+florida AS (
+  SELECT p.prvdr_num AS facility_id, a.id AS license_id, a.licensee, a.owners
+  FROM read_csv('{{raw}}/fac/pos_iqies.csv', header=true, all_varchar=true) p
+  JOIN read_json('{{raw}}/florida_asc.json', columns={id:'VARCHAR',name:'VARCHAR',street:'VARCHAR',zip:'VARCHAR',
+    phone:'VARCHAR',licensee:'VARCHAR',owners:'STRUCT(Name VARCHAR, PctOwnership DOUBLE)[]'}) a ON left(a.zip,5)=left(p.zip_cd,5)
+  WHERE p.state_cd='FL' AND p.prvdr_type_id='11' AND trim(p.pgm_trmntn_cd)='00'
+    AND (coalesce((regexp_replace(upper(a.name),'[^A-Z0-9]','','g')=regexp_replace(upper(p.fac_name),'[^A-Z0-9]','','g'))::INT,0)
+       + coalesce((regexp_replace(upper(a.street),'[^A-Z0-9]','','g')=regexp_replace(upper(p.st_adr),'[^A-Z0-9]','','g'))::INT,0)
+       + coalesce((regexp_replace(a.phone,'\D','','g')=p.phne_num AND length(p.phne_num)=10 AND p.phne_num<>'0000000000')::INT,0)) >= 2
+  QUALIFY count(*) OVER (PARTITION BY p.prvdr_num)=1 AND count(*) OVER (PARTITION BY a.id)=1
+),
+parties AS (
+  SELECT facility_id, license_id, trim(licensee) AS party, 'OWNER/LICENSEE' AS capacity, NULL::DOUBLE AS pct FROM florida
+  UNION ALL
+  SELECT DISTINCT facility_id, license_id, trim(o.Name), 'LICENSEE OWNERSHIP INTEREST', o.PctOwnership
+  FROM florida, unnest(owners) t(o) WHERE o.PctOwnership > 0 AND o.PctOwnership <= 100
+),
 unioned AS (
   SELECT * FROM pecos WHERE (facility_id, facility_type) IN (SELECT facility_id, facility_type FROM active)
   UNION ALL
   SELECT * FROM care_compare
+  UNION ALL
+  SELECT facility_id, 'ambulatory_surgery_center', party, NULL, NULL, NULL, capacity, NULL, NULL, pct,
+    NULL, NULL, NULL, NULL, NULL, NULL, 'https://quality.healthfinder.fl.gov/Facility-Provider/Profile/?LID=' || license_id
+  FROM parties WHERE party <> ''
+  QUALIFY pct IS NULL OR sum(pct) OVER (PARTITION BY facility_id) <= 100
 )
 SELECT
   row_number() OVER (ORDER BY facility_id, owner_name, role_code, role, owner_associate_id, association_date) AS id,

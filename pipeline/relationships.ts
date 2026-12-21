@@ -42,6 +42,17 @@ export const relationships = [
   ["providers", "npi", "signals", "entity_id", "signals.entity_type IN ('clinician', 'organization')"],
   ["hospitals", "ccn", "signals", "entity_id", "signals.entity_type = 'hospital'"],
   ["nursing_homes", "facility_id", "signals", "entity_id", "signals.entity_type = 'nursing_home'"],
+  ["providers", "npi", "procedure_volumes medicaid_spending group_changes provider_changes practice_ehr marketplace_providers covered_entity_npis pubmed_coauthors medicaid_enrollment"],
+  ["providers", "npi", "medicaid_drug_claims", "billing_npi"],
+  ["providers", "npi", "medicaid_drug_claims", "prescriber_npi"],
+  ["providers", "npi", "pubmed_coauthors", "coauthor_npi"],
+  ["hcpcs", "code", "procedure_volumes medicaid_spending", "hcpcs_code"],
+  ["groups", "group_pac_id", "group_changes practice_ehr practice_labs"],
+  ["clinical_labs", "clia_number", "practice_labs"],
+  ["hospitals", "ccn", "hospital_rates covered_entities"],
+  ["marketplace_plans", "year, plan_id", "marketplace_providers"],
+  ["employer_health_plans", "filing_id", "benefit_advisers"],
+  ["covered_entities", "entity_id", "covered_entity_npis"],
 ].flatMap(([parent, key, children, foreign = key, scope]) => children.split(" ").map(child => {
   const fields = foreign.split(", ");
   const columns = key.split(", ");

@@ -2,9 +2,9 @@
 
 ![Openpipe game: two to five coins](https://github.com/user-attachments/assets/01c57828-07d9-4539-b306-b24d0c926b65)
 
-**Open-source healthcare data pipeline.** Build a warehouse with 106.9 million US healthcare records across 108 tables, or query individual files without an account.
+**Open-source healthcare data pipeline.** Build a US healthcare warehouse with 144 tables, or query individual files without an account.
 
-We join hospital, clinician, ownership and Medicare records so you don’t have to scrape CMS. Every table has a [SQL query](pipeline/sql) and a [source definition](pipeline/sources.ts). Run them locally, change the joins or use our free hosted API with your own app or AI agent.
+We join clinician, hospital, ownership, Medicare, Medicaid and Marketplace records so you don’t have to scrape CMS. Every table has a [SQL query](pipeline/sql) and a [source definition](pipeline/sources.ts). Run them locally, change the joins or use our free hosted API with your own app or AI agent.
 
 [Data catalog](https://openpipe.health/docs/data/datasets/) · [Columns and joins](https://openpipe.health/docs/data/tables/) · [Download Parquet](https://openpipe.health/docs/data/bulk-downloads/) · [REST API](https://openpipe.health/docs/quickstart/) · [MCP](https://openpipe.health/docs/mcp/) · [AI agent guide](https://openpipe.health/docs/agents/)
 
@@ -26,17 +26,17 @@ Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read th
 | Goal | Command |
 | --- | --- |
 | Join enrollment, cost reports and ownership from CMS with [hospitals.sql](pipeline/sql/hospitals.sql) | `bun run build --only hospitals` |
-| Reproduce the homepage release | `bun run snapshot --only hospitals --release 395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55` |
+| Reproduce the homepage release | `bun run snapshot --only hospitals --release f0a0ecc03939969a4a2de53d5ac0635d761b803edd6f53416b77e7867929b26d` |
 | Rebuild selected tables and their dependencies | `bun run build --only hospitals,hospital_quality` |
 | Process all sources | `bun run build` |
 
-The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/manifest.json) records the source, version, file size, row count and checksum for each file. DuckDB creates one view for each of the 108 primary tables. Two additional files index Part D prescriptions.
+The published snapshot contains 150 Parquet files totaling 3.83 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/f0a0ecc03939969a4a2de53d5ac0635d761b803edd6f53416b77e7867929b26d/manifest.json) records the source, version, file size, row count and checksum for each file. DuckDB creates one view for each of the 144 primary tables. Six extra files speed up queries for Marketplace plans, Part D prescriptions, Medicaid enrollment and provider practice locations.
 
 The current source build covers 144 tables, including two derived Marketplace tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
 
 ### Marketplace networks
 
-For the 2025–2027 directories, run `bun run build --only marketplace_networks` from source. The pinned snapshot predates these tables. Start with `marketplace_networks` to see plan coverage. A network with zero matched plans has no usable directory in this build.
+For the 2025–2027 directories, run `bun run snapshot --only marketplace_networks,marketplace_network_members`. To rebuild from source, run `bun run build --only marketplace_networks`. Start with `marketplace_networks` to see plan coverage. A network with zero matched plans has no usable directory in this build.
 
 Use `marketplace_network_members` for one NPI per network and year. This example counts unique active individuals in the same state as their plan, even if several networks list them.
 
@@ -56,13 +56,13 @@ For network names, join `marketplace_networks` on `(year, state, issuer_id, netw
 
 Run `bun run quality` on a complete build to verify keys, types, ownership summaries and relationships. The report in `.data/parquet/quality.json` distinguishes required joins from partial coverage.
 
-The December 20 snapshot pinned above predates these corrections. A source rebuild aggregates ownership records across every enrollment for a hospital and uses the CMS owner ID to resolve equal stakes. Facilities keep their rows with invalid NPIs set to NULL. Opt-outs and pending enrollments require valid NPIs, so rows with invalid keys and their related signals are excluded. Historical snapshots preserve their original data and can fail the stricter checks.
+The [21 December quality report](https://data.openpipe.health/releases/f0a0ecc03939969a4a2de53d5ac0635d761b803edd6f53416b77e7867929b26d/quality.json) covers all 144 tables. The pipeline aggregates ownership records across every enrollment for a hospital and uses the CMS owner ID to resolve equal stakes. Facilities keep their rows with invalid NPIs set to NULL. Opt-outs and pending enrollments require valid NPIs, so rows with invalid keys and their related signals are excluded. Historical snapshots preserve their original data and can fail the stricter checks.
 
 ### Rebuild the five Form 990 tables
 
 By default the build downloads all five verified IRS Form 990 tables, including `hospital_990_filings`, which identifies each return and its Schedule H coverage. To rebuild them locally, set `PHILANTHROPIA_HOSPITALS` to the directory containing the [four base extracts](pipeline/fetch/irs990-hospitals.ts) and `hospital_990_filings.parquet`. If the filings file is missing, the pipeline derives it from the full Philanthropia data directory. The upstream IRS XML parser is separate.
 
-The release candidate includes `openpipe-irs-inputs-2026-12-20.zip` as a separate input bundle. It contains the five intermediate extracts used by the SQL. To reproduce the transformations without a Philanthropia checkout, run these commands from the repository root with the bundle in that directory.
+If you have the separate `openpipe-irs-inputs-2026-12-20.zip` bundle of five intermediate extracts, put it in the repository root and run these commands to reproduce the transformations without a Philanthropia checkout.
 
 ```sh
 echo "17f601bd0468eb877a9d5da826a9744267d4df70c3aa0816dd57a874a3aa67db  openpipe-irs-inputs-2026-12-20.zip" | shasum -a 256 -c -
@@ -79,7 +79,7 @@ Paste this into [DuckDB](https://duckdb.org/) to query the [homepage example](ht
 
 ```sql
 SELECT name, city, beds, fiscal_year_end, ccn
-FROM read_parquet('https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/hospitals.parquet')
+FROM read_parquet('https://data.openpipe.health/releases/f0a0ecc03939969a4a2de53d5ac0635d761b803edd6f53416b77e7867929b26d/hospitals.parquet')
 WHERE state = 'TX' AND beds IS NOT NULL
 ORDER BY beds DESC, ccn
 LIMIT 5;
@@ -89,7 +89,7 @@ The first result is Methodist Hospital in San Antonio, with 1,863 beds for the f
 
 ## Check the source
 
-This query uses a [specific release](https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/manifest.json) so you can reproduce the result. For newer data, start with [latest.json](https://data.openpipe.health/latest.json). Each manifest lists the original publisher, source URL, version, row count and SHA-256 checksum for each file. Check the publisher’s terms before reusing a dataset.
+This query uses a [specific release](https://data.openpipe.health/releases/f0a0ecc03939969a4a2de53d5ac0635d761b803edd6f53416b77e7867929b26d/manifest.json) so you can reproduce the result. For newer data, start with [latest.json](https://data.openpipe.health/latest.json). Each manifest lists the original publisher, source URL, version, row count and SHA-256 checksum for each file. Check the publisher’s terms before reusing a dataset.
 
 ## Sources and license
 

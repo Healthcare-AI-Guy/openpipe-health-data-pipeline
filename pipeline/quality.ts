@@ -61,7 +61,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
         if (name === "zip5") invalid.push(`NOT regexp_full_match(${field}, '[0-9]{5}')`);
         if (type === "DOUBLE") invalid.push(`NOT isfinite(${field})`);
         if (type === "VARCHAR") invalid.push(`${field} = ''`);
-        if (["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"].includes(name)) {
+        if (["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi", "pi_npi"].includes(name)) {
           stats.push(`countif(NOT valid_npi(${field})) AS invalid_${name}`);
         }
       }

@@ -3,7 +3,7 @@ import { $ } from "bun";
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { toUtf8 } from "./encoding";
 import { checkQuality, npiMacro } from "./quality";
@@ -102,10 +102,11 @@ const primaryTaxonomy = () => {
   return `coalesce(\n      ${flagged},\n      "Healthcare Provider Taxonomy Code_1")`;
 };
 
-function renderSql(ds: Dataset) {
-  return readFileSync(join(ROOT, "pipeline/sql", `${ds.table}.sql`), "utf8")
+function renderSql(ds: Dataset, source = `sql/${ds.table}.sql`) {
+  return readFileSync(join(ROOT, "pipeline", source), "utf8")
     .replaceAll("{{raw}}", sqlPath(RAW_DIR))
-    .replaceAll("{{raw_files}}", () => ds.raw.map(rawFile).map(file => {
+    .replaceAll("{{raw_files}}", () => ds.raw.map(key => {
+      const file = join(RAW_DIR, RAW[key].utf8Copy ?? RAW[key].file);
       const path = !existsSync(file) && existsSync(file + ".zst") ? file + ".zst" : file;
       return `'${path.replaceAll("'", "''")}'`;
     }).join(", "))
@@ -129,7 +130,7 @@ async function writeParquetWithLayouts(
 ) {
   mkdirSync(parquetDir, { recursive: true });
   const out = join(parquetDir, `${table}.parquet`);
-  await duck.run(`COPY (${query}) TO '${sqlPath(out)}.part' (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 100000)`);
+  await duck.run(`COPY (${query}) TO '${sqlPath(out)}.part' (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE ${table === "marketplace_providers" ? 1000000 : 100000})`);
   // Same rows, another order (Dataset.layouts). Built from the file just written, so they always match it.
   const builtLayouts: string[] = [];
   for (const l of layouts) {
@@ -150,9 +151,29 @@ async function writeParquetWithLayouts(
 }
 
 async function transform(duck: DuckDBConnection, ds: Dataset) {
-  for (const key of ds.raw) ensureRaw(key);
-  const query = ds.sort ? `SELECT * FROM (${renderSql(ds)}) ORDER BY ${ds.sort}` : renderSql(ds);
-  await writeParquetWithLayouts(duck, query, PARQUET_DIR, ds.table, ds.layouts);
+  for (const key of ds.raw) if (ds.table !== "marketplace_providers" || !existsSync(rawFile(key) + ".zst")) ensureRaw(key);
+  let query = ds.sort ? `SELECT * FROM (${renderSql(ds)}) ORDER BY ${ds.sort}` : renderSql(ds);
+  if (ds.table === "marketplace_providers") {
+    const dir = mkdtempSync(join(PARQUET_DIR, "listings-"));
+    const path = dir.replaceAll("'", "''");
+    await duck.run("SET preserve_insertion_order=false");
+    const files = ds.raw.filter(k => k.startsWith("qhp_"));
+    for (let i = 0; i < files.length; i += 16) {
+      const batch = renderSql({ ...ds, raw: files.slice(i, i + 16) }, "marketplace.sql");
+      await duck.run(`COPY (${batch}) TO '${path}/raw' (FORMAT parquet, COMPRESSION zstd, PARTITION_BY (band), APPEND)`);
+    }
+    await duck.run(`CREATE OR REPLACE TEMP TABLE directory_npis AS ${renderSql(ds, "marketplace-registry.sql")}`);
+    const parts = [];
+    for (const band of readdirSync(join(dir, "raw")).sort()) {
+      const file = `'${path}/${band}.parquet'`;
+      await duck.run(`COPY (${query.replace("{{band}}", path + "/raw/" + band)}) TO ${file} (FORMAT parquet, COMPRESSION zstd)`);
+      parts.push(file);
+    }
+    await duck.run("RESET preserve_insertion_order");
+    query = `SELECT * FROM read_parquet([${parts.join(",")}], hive_partitioning=false)`;
+    await writeParquetWithLayouts(duck, query, PARQUET_DIR, ds.table, ds.layouts);
+    rmSync(dir, { recursive: true });
+  } else await writeParquetWithLayouts(duck, query, PARQUET_DIR, ds.table, ds.layouts);
   return countParquet(duck, ds);
 }
 

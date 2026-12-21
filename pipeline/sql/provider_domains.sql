@@ -41,6 +41,7 @@ counted AS (
   SELECT *, CAST(count(*) OVER (PARTITION BY registrable_domain) AS INTEGER) AS npi_count
   FROM per_npi
 ),
+-- Precision first: refresh each NPPES release, as a new HISP or EHR Direct domain is otherwise not flagged.
 vendors(domain) AS (
   VALUES
     ('abilitynetwork.com'), ('allscriptsdirect.net'), ('athenahealth.com'), ('carecloud.com'),
@@ -56,4 +57,5 @@ SELECT c.npi, c.registrable_domain, p.entity_type, c.endpoint_types, c.npi_count
   c.npi_count >= 50 AS shared_domain,
   c.registrable_domain IN (SELECT domain FROM vendors) AS is_known_vendor
 FROM counted c
+-- The grain relies on providers having one row per NPI; a duplicate would repeat (npi, registrable_domain).
 LEFT JOIN read_parquet('{{parquet}}/providers.parquet') p USING (npi)

@@ -110,7 +110,10 @@ test("fixture: bare hosts, URLs with '@', format_matches and NPIs absent from pr
       (3, 'DIRECT', 'a@rejected-format.org', false),
       (4, 'DIRECT', 'b@direct.not-in-providers.org', true),
       (5, 'REST', 'localhost:8080/x', true),
-      (6, 'REST', '10.0.0.1/x', true)
+      (6, 'REST', '10.0.0.1/x', true),
+      (7, 'REST', 'https://user@host.example.org/x', true),
+      -- With a password the host is lost unless userinfo is stripped: the ':' ends the host match.
+      (8, 'REST', 'https://user:secret@host.example.net/x', true)
     ) t(npi, endpoint_type, endpoint, format_matches)) TO '${dir}/provider_endpoints.parquet' (FORMAT parquet)`);
     await db.run(`COPY (SELECT * FROM (VALUES (1::BIGINT, 'O'), (2, 'I'), (3, 'O')) t(npi, entity_type))
       TO '${dir}/providers.parquet' (FORMAT parquet)`);
@@ -121,6 +124,8 @@ test("fixture: bare hosts, URLs with '@', format_matches and NPIs absent from pr
       [1, "example.org", "O", "REST,SOAP"],
       [2, "sendsafe.to", "I", "FHIR"],
       [4, "not-in-providers.org", null, "DIRECT"],
+      [7, "example.org", null, "REST"],
+      [8, "example.net", null, "REST"],
     ]);
   } finally {
     rmSync(dir, { recursive: true });

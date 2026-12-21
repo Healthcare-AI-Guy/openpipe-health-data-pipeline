@@ -368,6 +368,7 @@ const MARKETPLACE_FILES = Object.fromEntries([
   ["139_01", "https://rmm.mhc.coop/plans_providers/38576_WY_provider_2025.json"],
 ].map(([id, url]) => {
   const file = `qhp/issuer${id}.json`;
+  if (url.startsWith("https://info.caremark.com/")) return [`qhp_${id}`, { file, url, userAgent: CURL }];
   return [`qhp_${id}`, /^(008_|050_(21|23)$)/.test(id) ? { file: file + ".orig", url, utf8Copy: file } : { file, url }];
 }));
 

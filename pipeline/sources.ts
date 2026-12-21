@@ -1990,6 +1990,16 @@ export const DATASETS: Dataset[] = [
     raw: [...Object.keys(MARKETPLACE_FILES), "qhp_kaiser1", "qhp_hp1", "qhp_mercy1", "qhp_net1", "qhp_orpay1", "qhp_orpay2", "qhp_orpay3", "nppes_dec"], after: ["marketplace_plans"], gold: false, sort: "npi, year, plan_id",
   }),
   d({
+    table: "marketplace_network_members", title: "Marketplace providers by issuer network",
+    publisher: "Marketplace issuers via CMS and NPPES", url: "https://www.cms.gov/marketplace/resources/data/public-use-files", version: "Plan years 2025–2027", dataYear: 2027,
+    raw: [], after: ["marketplace_plans", "marketplace_providers", "providers"], gold: false, sort: "year, provider_kind, state, dental_only, npi, issuer_id, network_id",
+  }),
+  d({
+    table: "marketplace_networks", title: "Marketplace network coverage and provider counts",
+    publisher: "Marketplace issuers via CMS and NPPES", url: "https://www.cms.gov/marketplace/resources/data/public-use-files", version: "Plan years 2025–2027", dataYear: 2027,
+    raw: [], after: ["marketplace_plans", "marketplace_providers", "marketplace_network_members"], gold: false, sort: "year, state, issuer_id, network_id",
+  }),
+  d({
     table: "hospital_rates", title: "Negotiated dollar rates reported by seven New York hospitals",
     publisher: "Rochester Regional Health", url: "https://www.rochesterregional.org/cms-hpt.txt", version: "2026-04-01, template 3.0.0", dataYear: 2026,
     raw: ["hpt_330030", "hpt_330073", "hpt_330125", "hpt_330265", "hpt_330197", "hpt_331315", "hpt_331322"], gold: false, sort: "ccn, code_type, billing_code",

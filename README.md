@@ -32,7 +32,25 @@ Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read th
 
 The published snapshot takes about 2 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/395ce4990c80a5c5021aae036c155b6cf642b7e5e7e8f28c118ca717864f3a55/manifest.json) records the source, version, file size, row count and checksum for each file. DuckDB creates one view for each of the 108 primary tables. Two additional files index Part D prescriptions.
 
-The current source build covers 142 tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
+The current source build covers 144 tables, including two derived Marketplace tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
+
+### Marketplace networks
+
+For the 2025–2027 directories, run `bun run build --only marketplace_networks` from source. The pinned snapshot predates these tables. Start with `marketplace_networks` to see plan coverage. A network with zero matched plans has no usable directory in this build.
+
+Use `marketplace_network_members` for one NPI per network and year. This example counts unique active individuals in the same state as their plan, even if several networks list them.
+
+```sql
+SELECT m.state, count(DISTINCT m.npi) AS individuals
+FROM marketplace_network_members m
+WHERE m.year = 2026 AND m.practice_state = m.state
+  AND m.registry_status = 'active' AND m.provider_kind = 'individual'
+  AND NOT m.dental_only AND NOT m.optumrx_only
+GROUP BY m.state
+ORDER BY individuals DESC, m.state;
+```
+
+For network names, join `marketplace_networks` on `(year, state, issuer_id, network_id)`. For a specific plan, join `marketplace_providers` to `marketplace_plans` on `(year, plan_id)`. Never infer every plan from network membership. Directories can be incomplete or out of date, and coverage varies by year. Keep the [table definitions](https://openpipe.health/docs/data/tables/#marketplace_networks) with your analysis.
 
 ### Data quality
 

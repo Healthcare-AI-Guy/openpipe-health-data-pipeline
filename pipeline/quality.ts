@@ -12,6 +12,7 @@ const required = new Set([
   "facility_addresses.facility_enrollments", "facility_npi_links.facility_enrollments", "facility_npi_links.hospitals", "facility_npi_links.facilities",
   "npd_network_members.npd_providers", "npd_affiliations.npd_providers", "npd_practices.npd_providers", "npd_fhir_links.npd_providers",
   "npd_fhir_links.npd_fhir_endpoints", "npd_service_networks.npd_services", "npd_service_locations.npd_services", "npd_plan_networks.npd_plans",
+  "marketplace_plans.marketplace_networks", "marketplace_network_members.marketplace_networks",
   "pubmed_coauthors.providers", "marketplace_providers.marketplace_plans", "benefit_advisers.employer_health_plans", "hospital_rates.hospitals",
   "covered_entity_npis.covered_entities", "practice_labs.groups", "practice_labs.clinical_labs", "provider_changes.providers",
   "providers.npi_registry", "nppes_locations.npi_registry", "organization_aliases.npi_registry", "provider_endpoints.npi_registry",
@@ -91,7 +92,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       if (table === "hospital_990_filings") assert.equal(s.filings, s.total, "Duplicate IRS return");
       if (table === "fda_device_registrations") assert(s.us_rows, "Missing US device listings");
       for (const field of ["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"]) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
-      const ranges = table === "marketplace_providers"
+      const ranges = table === "marketplace_providers" || table === "marketplace_network_members"
         ? (await rows(`SELECT DISTINCT npi // 50000000 AS bucket FROM "${table}"`)).map(r => ` WHERE npi >= ${r.bucket} * 50000000::BIGINT AND npi < (${r.bucket} + 1) * 50000000::BIGINT`)
         : [""];
       for (const range of ranges) {

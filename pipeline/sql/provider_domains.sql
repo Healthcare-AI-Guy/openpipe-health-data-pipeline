@@ -4,16 +4,22 @@
 --   registrable_domain = the last two labels of the host, lower-cased, without a trailing dot. This is
 --                        a deliberate simplification, not the public suffix list: a host under a
 --                        two-part suffix such as example.co.uk reduces to co.uk.
---   shared_domain      = 50 or more NPIs expose the domain, so it does not identify one provider.
---   is_known_vendor    = the domain is on the hand-kept list below of EHR, secure-messaging and
---                        clearinghouse vendors. The list favors precision; an unlisted domain is not
---                        thereby the provider's own.
+--   shared_domain      = 50 or more NPIs use the domain. It does not mean vendor: a large health system
+--                        (kp.org) trips it as a vendor does. It is a caution against mapping the
+--                        domain back to a single organisation, not a verdict on whose domain it is.
+--   is_known_vendor    = the domain is on the hand-kept list below of EHR, HIE, secure-messaging,
+--                        clearinghouse and health-data vendors. The list favors precision; an unlisted
+--                        domain is not thereby the provider's own.
+-- To find a known organisation's own domain, look up its rows by npi: those with is_known_vendor false
+-- are candidates, and shared_domain only warns that a candidate is widely shared.
 WITH hosts AS (
   -- A URL can carry an e-mail address in its path, so test for a scheme before looking for '@'.
+  -- Without a scheme: the part after the last '@' of an address, else a bare host up to any path or port.
   SELECT npi, endpoint_type,
     rtrim(lower(CASE WHEN endpoint LIKE '%://%'
       THEN regexp_extract(endpoint, '://(?:[^/?#]*@)?([^/?#:]*)', 1)
-      ELSE split_part(endpoint, '@', 2) END), '.') AS host
+      WHEN endpoint LIKE '%@%' THEN regexp_extract(endpoint, '[^@]*$')
+      ELSE regexp_extract(endpoint, '^[^/?#:]*') END), '.') AS host
   FROM read_parquet('{{parquet}}/provider_endpoints.parquet')
   WHERE format_matches
 ),
@@ -38,12 +44,13 @@ counted AS (
 vendors(domain) AS (
   VALUES
     ('abilitynetwork.com'), ('allscriptsdirect.net'), ('athenahealth.com'), ('carecloud.com'),
-    ('cernerdirect.com'), ('cernerhs.com'), ('cobius.com'), ('direct-ci.com'), ('directnppes.com'),
-    ('drchrono.com'), ('eclinicaldirectplus.com'), ('eclinicalweb.com'), ('epichosted.com'),
+    ('cerner.com'), ('cernerdirect.com'), ('cernerhs.com'), ('cobius.com'), ('datavant.com'),
+    ('direct-ci.com'), ('directaddress.net'), ('directnppes.com'), ('drchrono.com'),
+    ('drchronodirect.com'), ('eclinicaldirectplus.com'), ('eclinicalweb.com'), ('epichosted.com'),
     ('inpriva.com'), ('iqhealth.com'), ('kno2fy.com'), ('max.md'), ('maxmddirect.com'),
-    ('medallies.com'), ('myemradirect.com'), ('nextgenshare.com'), ('officeally.com'),
-    ('officeally.io'), ('phicure.com'), ('secureexchange.net'), ('surescripts.net'), ('updox.com'),
-    ('veradigmdirect.net')
+    ('medallies.com'), ('medicity.net'), ('myemradirect.com'), ('nextgenshare.com'),
+    ('officeally.com'), ('officeally.io'), ('phicure.com'), ('secureexchange.net'),
+    ('surescripts.net'), ('therapysecure.com'), ('updox.com'), ('veradigmdirect.net')
 )
 SELECT c.npi, c.registrable_domain, p.entity_type, c.endpoint_types, c.npi_count,
   c.npi_count >= 50 AS shared_domain,

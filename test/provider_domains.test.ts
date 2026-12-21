@@ -1,14 +1,14 @@
 /**
  * Runs the real pipeline/sql/provider_domains.sql against the published release Parquet.
- * Inputs are cached in .data/test-cache/ (gitignored); the first run needs the network.
+ * Inputs are cached in .data/test-cache/<data_version>/ (gitignored); the first run of each release
+ * needs the network. Cases the published data cannot isolate run against a small synthetic fixture.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { DuckDBInstance, type DuckDBConnection } from "@duckdb/node-api";
-import { existsSync, mkdirSync, readFileSync, renameSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
-const cache = join(root, ".data", "test-cache");
 const origin = "https://data.openpipe.health";
 
 let instance: DuckDBInstance;
@@ -16,10 +16,13 @@ let db: DuckDBConnection;
 
 const one = async (sql: string) => (await db.runAndReadAll(sql)).getRows()[0][0];
 const count = async (from: string) => Number(await one(`SELECT count(*) FROM ${from}`));
+const tableSql = (parquet: string) =>
+  readFileSync(join(root, "pipeline", "sql", "provider_domains.sql"), "utf8").replaceAll("{{parquet}}", parquet);
 
 beforeAll(async () => {
-  mkdirSync(cache, { recursive: true });
   const { data_version } = await (await fetch(`${origin}/latest.json`)).json();
+  const cache = join(root, ".data", "test-cache", data_version);
+  mkdirSync(cache, { recursive: true });
   const base = `${origin}/releases/${data_version}`;
   instance = await DuckDBInstance.create(":memory:", { threads: "4", memory_limit: "4GB" });
   db = await instance.connect();
@@ -37,8 +40,7 @@ beforeAll(async () => {
     renameSync(providers + ".part", providers);
   }
 
-  const sql = readFileSync(join(root, "pipeline", "sql", "provider_domains.sql"), "utf8").replaceAll("{{parquet}}", cache);
-  await db.run(`CREATE TABLE pd AS SELECT * FROM (${sql})`);
+  await db.run(`CREATE TABLE pd AS SELECT * FROM (${tableSql(cache)})`);
 }, 600_000);
 
 afterAll(() => {
@@ -91,8 +93,36 @@ test("shared_domain matches npi_count", async () => {
 });
 
 test("flags vendor domains only", async () => {
-  for (const [domain, vendor] of [["epichosted.com", true], ["athenahealth.com", true], ["kp.org", false], ["vumc.org", false]] as const) {
+  for (const [domain, vendor] of [["epichosted.com", true], ["athenahealth.com", true], ["cerner.com", true], ["kp.org", false], ["vumc.org", false]] as const) {
     expect(await count(`pd WHERE registrable_domain = '${domain}'`)).toBeGreaterThan(0);
     expect(await count(`pd WHERE registrable_domain = '${domain}' AND is_known_vendor IS DISTINCT FROM ${vendor}`)).toBe(0);
+  }
+});
+
+test("fixture: bare hosts, URLs with '@', format_matches and NPIs absent from providers", async () => {
+  mkdirSync(join(root, ".data"), { recursive: true });
+  const dir = mkdtempSync(join(root, ".data", "fixture-"));
+  try {
+    await db.run(`COPY (SELECT * FROM (VALUES
+      (1::BIGINT, 'REST', 'FHIR.Example.org/r4', true),
+      (1, 'SOAP', 'soap.example.org:8443/x', true),
+      (2, 'FHIR', 'https://sendsafe.to/someone@gmail.com', true),
+      (3, 'DIRECT', 'a@rejected-format.org', false),
+      (4, 'DIRECT', 'b@direct.not-in-providers.org', true),
+      (5, 'REST', 'localhost:8080/x', true),
+      (6, 'REST', '10.0.0.1/x', true)
+    ) t(npi, endpoint_type, endpoint, format_matches)) TO '${dir}/provider_endpoints.parquet' (FORMAT parquet)`);
+    await db.run(`COPY (SELECT * FROM (VALUES (1::BIGINT, 'O'), (2, 'I'), (3, 'O')) t(npi, entity_type))
+      TO '${dir}/providers.parquet' (FORMAT parquet)`);
+    const rows = (await db.runAndReadAll(
+      `SELECT npi::INTEGER, registrable_domain, entity_type, endpoint_types FROM (${tableSql(dir)}) ORDER BY npi`,
+    )).getRows();
+    expect(rows).toEqual([
+      [1, "example.org", "O", "REST,SOAP"],
+      [2, "sendsafe.to", "I", "FHIR"],
+      [4, "not-in-providers.org", null, "DIRECT"],
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true });
   }
 });

@@ -707,8 +707,9 @@ export const RAW: Record<string, Raw> = {
   dme_referrer_services: { file: "dme/referrer_services.csv", url: `${CMS}/2026-07/1ae6eac7-c8a5-4f1c-a82e-617f4bb65a5f/mup_dme_ry26_p05_v10_dy24_rfrhpr.csv`, userAgent: CURL },
   dme_suppliers: { file: "dme/suppliers.csv", url: `${CMS}/2026-07/037d1a55-7ae6-4500-9a6c-f86603705cdd/mup_dme_ry26_p05_v10_dy24_supr.csv`, userAgent: CURL },
   dme_supplier_services: { file: "dme/supplier_services.csv", url: `${CMS}/2026-07/9213e585-a53b-4728-bd47-5713c80ab2ba/mup_dme_ry26_p05_v10_dy24_suphpr.csv`, userAgent: CURL },
-  // Care Compare directory of DMEPOS supplier locations (products, specialties, addresses).
-  dme_supplier_locations: { file: "dme/supplier_locations.csv", url: `${PDC}/3b76abb9b6f610373563b5ef08bb0d81_1796516125/Medical-Equipment-Suppliers.csv`, userAgent: CURL },
+  // Care Compare directory of DMEPOS supplier locations (products, specialties, addresses). CMS replaces this file
+  // every week or two and deletes the old versioned URL, so this reads the dataset's permanent download endpoint.
+  dme_supplier_locations: { file: "dme/supplier_locations.csv", url: "https://data.cms.gov/provider-data/api/1/datastore/query/ct36-nrcq/0/download?format=csv", userAgent: CURL },
   // Care Compare Doctors and Clinicians: National Downloadable File (clinician x practice location) and Utilization Data.
   dac_ndf: { file: "dac/national_downloadable_file.csv", url: `${PDC}/52c3f098d7e56028a298fd297cb0b38d_1793398546/DAC_NationalDownloadableFile.csv`, userAgent: CURL },
   dac_utilization: { file: "dac/utilization.csv", url: `${PDC}/72eedb23fcbe1ef3666f89db01b85e1d_1790972134/Utilization.csv`, userAgent: CURL },
@@ -848,10 +849,6 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
     "released": "2026-12-11",
     "period": "2026-12-05",
     "originalPeriod": "2026-11-28"
-  },
-  "dme_supplier_locations": {
-    "url": "https://data.cms.gov/provider-data/sites/default/files/resources/3b76abb9b6f610373563b5ef08bb0d81_1797725729/Medical-Equipment-Suppliers.csv",
-    "released": "2026-12-20"
   },
   "dac_ndf": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/52c3f098d7e56028a298fd297cb0b38d_1796422519/DAC_NationalDownloadableFile.csv",
@@ -1772,7 +1769,7 @@ export const DATASETS: Dataset[] = [
     title: "Medical Equipment Suppliers directory (Care Compare), linked to DME supplier NPIs",
     publisher: "CMS; NPI link by Openpipe Health",
     url: RAW.dme_supplier_locations.url,
-    version: "modified 2026-12-06",
+    version: "current file, modified 2026-12-20",
     dataYear: 2026,
     raw: ["dme_supplier_locations"],
     after: ["dme_suppliers", "providers"],

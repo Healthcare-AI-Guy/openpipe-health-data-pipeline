@@ -105,6 +105,10 @@ const primaryTaxonomy = () => {
 function renderSql(ds: Dataset) {
   return readFileSync(join(ROOT, "pipeline/sql", `${ds.table}.sql`), "utf8")
     .replaceAll("{{raw}}", sqlPath(RAW_DIR))
+    .replaceAll("{{raw_files}}", () => ds.raw.map(rawFile).map(file => {
+      const path = !existsSync(file) && existsSync(file + ".zst") ? file + ".zst" : file;
+      return `'${path.replaceAll("'", "''")}'`;
+    }).join(", "))
     .replaceAll("{{parquet}}", sqlPath(PARQUET_DIR))
     .replaceAll("{{year}}", String(ds.dataYear))
     .replaceAll("{{released}}", ds.released ?? "")

@@ -91,8 +91,13 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       if (table === "hospital_990_filings") assert.equal(s.filings, s.total, "Duplicate IRS return");
       if (table === "fda_device_registrations") assert(s.us_rows, "Missing US device listings");
       for (const field of ["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"]) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
-      const duplicate = await rows(`SELECT 1 FROM "${table}" GROUP BY ${key.join(", ")} HAVING count(*) > 1 LIMIT 1`);
-      assert(!duplicate.length, `Duplicate ${table} key (${key.join(", ")})`);
+      const ranges = table === "marketplace_providers"
+        ? (await rows(`SELECT DISTINCT npi // 50000000 AS bucket FROM "${table}"`)).map(r => ` WHERE npi >= ${r.bucket} * 50000000::BIGINT AND npi < (${r.bucket} + 1) * 50000000::BIGINT`)
+        : [""];
+      for (const range of ranges) {
+        const duplicate = await rows(`SELECT 1 FROM "${table}"${range} GROUP BY ${key.join(", ")} HAVING count(*) > 1 LIMIT 1`);
+        assert(!duplicate.length, `Duplicate ${table} key (${key.join(", ")})`);
+      }
       tables.push({ table, key, ...Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Number(v)])) });
     }
     for (const r of relationships) {

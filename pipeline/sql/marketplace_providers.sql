@@ -1,9 +1,8 @@
 WITH directory AS (
   SELECT try_cast(npi AS BIGINT) AS npi, unnest(plans) AS plan,
     nullif(trim(accepting),'') AS accepting, nullif(try_cast(last_updated_on AS DATE), DATE '1900-01-01') AS updated,
-    parse_filename(filename) AS source_file
-  FROM read_json(['{{raw}}/qhp/issuer*.json','{{raw}}/kaiser1.json','{{raw}}/hp1.json','{{raw}}/mercy1.json','{{raw}}/net1.json',
-    '{{raw}}/orpay1.json','{{raw}}/orpay2.json','{{raw}}/orpay3.json'], format='array', filename=true,
+    regexp_replace(parse_filename(filename),'\.zst$','') AS source_file
+  FROM read_json([{{raw_files}}], format='array', filename=true,
     columns={npi:'VARCHAR', accepting:'VARCHAR', last_updated_on:'VARCHAR',
       plans:'STRUCT(plan_id VARCHAR, plan_id_type VARCHAR, network_tier VARCHAR, years INTEGER[])[]'})
 ), listings AS (

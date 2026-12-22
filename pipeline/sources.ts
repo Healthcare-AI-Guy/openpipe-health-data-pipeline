@@ -486,7 +486,13 @@ export const RAW: Record<string, Raw> = {
     url: `${CMS}/2026-11/937b8468-6c43-423e-bdd0-853e3e969020/Hospital_Owners_2026.11.12.csv`,
   },
   // One archive per program year, republished each January and June. The year is in every path so that a cached
-  // archive of another year is never read as this one: move it here and in the three datasets' dataYear together.
+  // archive of another year is never read as this one. open_payments is the latest year and feeds all three tables
+  // (move it together with their dataYear); open_payments_2024 adds the year before to the general payments.
+  open_payments_2024: {
+    file: "open_payments_2024.zip",
+    url: "https://download.cms.gov/openpayments/PGYR2024_P01232026_01102026.zip",
+    extract: { member: "OP_DTL_GNRL_*.csv", to: "open_payments/2024/general.csv" },
+  },
   open_payments: {
     file: "open_payments_2025.zip",
     url: "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
@@ -1022,9 +1028,9 @@ export const DATASETS: Dataset[] = [
     title: "Open Payments, general payments (aggregated to clinician × company)",
     publisher: "CMS",
     url: RAW.open_payments.url,
-    version: "PGYR2025 P06302026",
+    version: "PGYR2024 P01232026 and PGYR2025 P06302026",
     dataYear: 2025,
-    raw: ["open_payments"],
+    raw: ["open_payments_2024", "open_payments"],
     bulk: true,
     sort: "company",
   }),

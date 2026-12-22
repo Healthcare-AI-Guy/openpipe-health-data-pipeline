@@ -4,10 +4,11 @@ const nursing = "nursing_home_penalties nursing_home_deficiencies nursing_home_s
 const services = "medicare_service rollup_hcpcs_state rollup_site_of_service";
 
 export const relationships = [
-  ["providers", "npi", "medicare_provider medicare_service partd_provider partd_drug hospitals group_members open_payments clinician_facilities facilities trial_investigators nih_grants org_officials provider_wrvus dme_referrers dme_referrer_services dme_suppliers dme_supplier_services optouts exclusions medicare_revocations asc_quality dme_supplier_locations clinician_locations clinician_utilization pending_enrollments qpp_experience"],
+  ["providers", "npi", "medicare_provider medicare_service partd_provider partd_drug hospitals group_members open_payments open_payments_research open_payments_ownership clinician_facilities facilities trial_investigators nih_grants org_officials provider_wrvus dme_referrers dme_referrer_services dme_suppliers dme_supplier_services optouts exclusions medicare_revocations asc_quality dme_supplier_locations clinician_locations clinician_utilization pending_enrollments qpp_experience"],
   ["providers", "npi", "ownership_changes", "buyer_npi"],
+  ["providers", "npi", "open_payments_research", "pi_npi"],
   ["providers", "npi", "ownership_changes", "seller_npi"],
-  ["hospitals", "ccn", "hospital_owners hospital_quality hospital_measures hospital_ehr hospital_ehr_products hospital_systems hospital_drgs hospital_financials hospital_ipps hospital_adjustments hospital_service_area hospital_apcs hospital_990_facilities ownership_changes price_transparency_actions hospital_readmissions"],
+  ["hospitals", "ccn", "hospital_owners hospital_quality hospital_measures hospital_ehr hospital_ehr_products hospital_systems hospital_drgs hospital_financials hospital_ipps hospital_adjustments hospital_service_area hospital_apcs hospital_990_facilities ownership_changes price_transparency_actions hospital_readmissions open_payments_research"],
   ["hospitals", "ccn", "facilities", "hospital_ccn"],
   ["hospitals", "ccn", "clinician_facilities", "ccn", "clinician_facilities.facility_type = 'Hospital'"],
   ["facilities", "facility_id", "clinician_facilities", "ccn", "clinician_facilities.facility_type <> 'Hospital'"],
@@ -21,7 +22,7 @@ export const relationships = [
   ["surgery_centers", "facility_id", "asc_quality"],
   ["nursing_home_chains", "chain_id", "nursing_homes"],
   ["acos", "aco_id", "aco_participants"],
-  ["trials", "nct_id", "trial_sites trial_investigators"],
+  ["trials", "nct_id", "trial_sites trial_investigators open_payments_research"],
   ["ma_plans", "contract_id, plan_id", "ma_enrollment_county"],
   ["hospital_990", "ein, tax_year", "hospital_990_facilities hospital_990_people hospital_990_bonds"],
   ["medicare_provider", "npi, year", "medicare_service provider_wrvus"],

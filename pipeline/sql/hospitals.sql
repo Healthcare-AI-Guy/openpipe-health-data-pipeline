@@ -1,4 +1,7 @@
 -- One row per hospital CCN: PECOS enrollment (identity, type flags) + latest cost report (size, financials) + owners.
+-- About a third of the CCNs are not hospitals but units certified inside one, under their own CCN. The third
+-- character names the kind of unit (CMS codebook for PRVDR_NUM: https://bluebutton.cms.gov/resources/variables/prvdr_num).
+-- unit_type is NULL for a hospital, so count hospitals with WHERE unit_type IS NULL.
 WITH enrollments AS (
   SELECT * FROM read_csv('{{raw}}/hospital_enrollments.csv', header = true, all_varchar = true)
   WHERE length("CCN") BETWEEN 1 AND 6
@@ -60,7 +63,12 @@ SELECT
   CAST(try_strptime(cost."Fiscal Year End Date", '%m/%d/%Y') AS DATE) AS fiscal_year_end,
   own.owner_count,
   own.has_pe AS has_private_equity_owner,
-  own.top_owner
+  own.top_owner,
+  CASE substr(coalesce(lpad(enr."CCN", 6, '0'), cost.ccn), 3, 1)
+    WHEN 'S' THEN 'psychiatric_unit' WHEN 'M' THEN 'psychiatric_unit'
+    WHEN 'T' THEN 'rehabilitation_unit' WHEN 'R' THEN 'rehabilitation_unit'
+    WHEN 'U' THEN 'swing_bed' WHEN 'W' THEN 'swing_bed' WHEN 'Y' THEN 'swing_bed' WHEN 'Z' THEN 'swing_bed'
+  END AS unit_type
 FROM enr
 FULL OUTER JOIN cost ON cost.ccn = lpad(enr."CCN", 6, '0')
 LEFT JOIN own ON own.ccn = lpad(enr."CCN", 6, '0')

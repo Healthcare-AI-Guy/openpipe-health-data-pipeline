@@ -46,6 +46,8 @@ function ensureRaw(key: string) {
   }
   if (existsSync(file) && targets.every((t) => existsSync(t))) return;
   for (const t of [file, ...targets]) mkdirSync(dirname(t), { recursive: true });
+  // The URL the file came from. After a fallback the marker names the fallback, so the next build tries the pin again.
+  let source = raw.url;
   if (raw.fetch) {
     // An API source: the script pages through the API, writes the raw file and derives its outputs.
     // It skips the download when the raw file is already there.
@@ -53,13 +55,18 @@ function ensureRaw(key: string) {
     const r = spawnSync("bun", [join(ROOT, raw.fetch.script)], { stdio: "inherit", env: { ...process.env, PIPELINE_DATA_DIR: DATA } });
     if (r.status !== 0 || !existsSync(file)) throw new Error(`fetch failed: ${raw.fetch.script}`);
   } else if (!existsSync(file)) {
-    log(key, `downloading ${raw.url}`);
-    const r = spawnSync(
+    const curl = (url: string) => spawnSync(
       "curl",
-      ["-fsSL", "--retry", "5", "-A", raw.userAgent ?? (raw.url.startsWith("https://data.cms.gov/provider-data/") ? "curl/8" : "Mozilla/5.0 data-pipeline"), "-o", `${file}.part`, raw.url],
+      ["-fsSL", "--retry", "5", "-A", raw.userAgent ?? (url.startsWith("https://data.cms.gov/provider-data/") ? "curl/8" : "Mozilla/5.0 data-pipeline"), "-o", `${file}.part`, url],
       { stdio: "inherit" },
-    );
-    if (r.status !== 0) throw new Error(`download failed: ${raw.url}`);
+    ).status === 0;
+    log(key, `downloading ${raw.url}`);
+    if (!curl(raw.url)) {
+      if (!raw.fallback) throw new Error(`download failed: ${raw.url}`);
+      log(key, `download failed, using the fallback ${raw.fallback}`);
+      if (!curl(raw.fallback)) throw new Error(`download failed: ${raw.url} and its fallback ${raw.fallback}`);
+      source = raw.fallback;
+    }
     renameSync(`${file}.part`, file);
   }
   for (const e of extracts) {
@@ -80,7 +87,7 @@ function ensureRaw(key: string) {
     renameSync(`${utf8Copy}.part`, utf8Copy);
   }
   if (trackedPin) {
-    writeFileSync(`${pinMarker}.part`, raw.url);
+    writeFileSync(`${pinMarker}.part`, source);
     renameSync(`${pinMarker}.part`, pinMarker);
   }
 }

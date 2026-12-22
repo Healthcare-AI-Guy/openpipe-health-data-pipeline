@@ -29,6 +29,8 @@ const required = new Set([
 const digits = Array.from({length: 10}, (_, i) => `((n // ${10 ** i}) % 10)`);
 const sum = digits.map((d, i) => i % 2 ? `(2 * ${d} - if(${d} > 4, 9, 0))` : d).join(" + ");
 export const npiMacro = `CREATE TEMP MACRO valid_npi(n) AS (n BETWEEN 1000000000 AND 2999999999 AND (24 + ${sum}) % 10 = 0)`;
+// Columns that must hold a valid NPI wherever they are set: one invalid value fails the table.
+export const npiColumns = ["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi", "pi_npi"];
 
 export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?? ".data", "parquet"), only = schema.map(t => t.name)) {
   const instance = await DuckDBInstance.create(":memory:", { threads: "4", memory_limit: "4GB" });
@@ -61,7 +63,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
         if (name === "zip5") invalid.push(`NOT regexp_full_match(${field}, '[0-9]{5}')`);
         if (type === "DOUBLE") invalid.push(`NOT isfinite(${field})`);
         if (type === "VARCHAR") invalid.push(`${field} = ''`);
-        if (["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"].includes(name)) {
+        if (npiColumns.includes(name)) {
           stats.push(`countif(NOT valid_npi(${field})) AS invalid_${name}`);
         }
       }
@@ -91,7 +93,7 @@ export async function checkQuality(dir = resolve(process.env.PIPELINE_DATA_DIR ?
       assert(Number(s.total) > 0 && !s.invalid, `${table} has ${s.total} rows and ${s.invalid} invalid records`);
       if (table === "hospital_990_filings") assert.equal(s.filings, s.total, "Duplicate IRS return");
       if (table === "fda_device_registrations") assert(s.us_rows, "Missing US device listings");
-      for (const field of ["npi", "buyer_npi", "seller_npi", "coauthor_npi", "billing_npi", "prescriber_npi"]) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
+      for (const field of npiColumns) assert(!s["invalid_" + field], `Invalid ${table}.${field}`);
       const ranges = table === "marketplace_providers" || table === "marketplace_network_members"
         ? (await rows(`SELECT DISTINCT npi // 50000000 AS bucket FROM "${table}"`)).map(r => ` WHERE npi >= ${r.bucket} * 50000000::BIGINT AND npi < (${r.bucket} + 1) * 50000000::BIGINT`)
         : [""];

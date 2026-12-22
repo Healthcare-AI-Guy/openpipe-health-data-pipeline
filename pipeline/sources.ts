@@ -13,6 +13,11 @@ export type Raw = {
    * `url` is then the API endpoint, kept for the catalog.
    */
   fetch?: { script: string; outputs?: string[] };
+  /**
+   * A permanent URL to download from when `url` fails. For a publisher that deletes each versioned file when it
+   * replaces it: the versioned URL stays the pin, and a build between a republish and the next refresh still runs.
+   */
+  fallback?: string;
   /** Override the download User-Agent. The provider-data CDN refuses browser-like agents and accepts plain curl. */
   userAgent?: string;
   /**
@@ -481,10 +486,22 @@ export const RAW: Record<string, Raw> = {
     file: "hospital_owners.csv",
     url: `${CMS}/2026-11/937b8468-6c43-423e-bdd0-853e3e969020/Hospital_Owners_2026.11.12.csv`,
   },
-  open_payments: {
-    file: "open_payments.zip",
+  // One archive per program year, republished each January and June. The year is in every path so that a cached
+  // archive of another year is never read as this one. open_payments is the latest year and feeds all three tables
+  // (move it together with their dataYear); open_payments_2024 adds the year before to the general payments.
+  open_payments_2024: {
+    file: "open_payments_2024.zip",
     url: "https://download.cms.gov/openpayments/PGYR2024_P01232026_01102026.zip",
-    extract: { member: "OP_DTL_GNRL_*.csv", to: "open_payments/general.csv" },
+    extract: { member: "OP_DTL_GNRL_*.csv", to: "open_payments/2024/general.csv" },
+  },
+  open_payments: {
+    file: "open_payments_2025.zip",
+    url: "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+    extract: [
+      { member: "OP_DTL_GNRL_*.csv", to: "open_payments/2025/general.csv" },
+      { member: "OP_DTL_RSRCH_*.csv", to: "open_payments/2025/research.csv" },
+      { member: "OP_DTL_OWNRSHP_*.csv", to: "open_payments/2025/ownership.csv" },
+    ],
   },
   // ----- hospital and clinician account intelligence (Care Compare, ONC, HCRIS) -----
   facility_affiliation: { file: "facility_affiliation.csv", url: `${PD}/b7c4080ae144663e43353a9c35cd3f53_1793398546/Facility_Affiliation.csv` },
@@ -708,8 +725,14 @@ export const RAW: Record<string, Raw> = {
   dme_referrer_services: { file: "dme/referrer_services.csv", url: `${CMS}/2026-07/1ae6eac7-c8a5-4f1c-a82e-617f4bb65a5f/mup_dme_ry26_p05_v10_dy24_rfrhpr.csv`, userAgent: CURL },
   dme_suppliers: { file: "dme/suppliers.csv", url: `${CMS}/2026-07/037d1a55-7ae6-4500-9a6c-f86603705cdd/mup_dme_ry26_p05_v10_dy24_supr.csv`, userAgent: CURL },
   dme_supplier_services: { file: "dme/supplier_services.csv", url: `${CMS}/2026-07/9213e585-a53b-4728-bd47-5713c80ab2ba/mup_dme_ry26_p05_v10_dy24_suphpr.csv`, userAgent: CURL },
-  // Care Compare directory of DMEPOS supplier locations (products, specialties, addresses).
-  dme_supplier_locations: { file: "dme/supplier_locations.csv", url: `${PDC}/3b76abb9b6f610373563b5ef08bb0d81_1796516125/Medical-Equipment-Suppliers.csv`, userAgent: CURL },
+  // Care Compare directory of DMEPOS supplier locations (products, specialties, addresses). CMS replaces this file
+  // every week or two and deletes the old versioned URL, so a stale pin falls back to the dataset's permanent endpoint.
+  dme_supplier_locations: {
+    file: "dme/supplier_locations.csv",
+    url: `${PDC}/3b76abb9b6f610373563b5ef08bb0d81_1796516125/Medical-Equipment-Suppliers.csv`,
+    fallback: "https://data.cms.gov/provider-data/api/1/datastore/query/ct36-nrcq/0/download?format=csv",
+    userAgent: CURL,
+  },
   // Care Compare Doctors and Clinicians: National Downloadable File (clinician x practice location) and Utilization Data.
   dac_ndf: { file: "dac/national_downloadable_file.csv", url: `${PDC}/52c3f098d7e56028a298fd297cb0b38d_1793398546/DAC_NationalDownloadableFile.csv`, userAgent: CURL },
   dac_utilization: { file: "dac/utilization.csv", url: `${PDC}/72eedb23fcbe1ef3666f89db01b85e1d_1790972134/Utilization.csv`, userAgent: CURL },
@@ -1006,11 +1029,33 @@ export const DATASETS: Dataset[] = [
     title: "Open Payments, general payments (aggregated to clinician × company)",
     publisher: "CMS",
     url: RAW.open_payments.url,
-    version: "PGYR2024 P01232026",
-    dataYear: 2024,
-    raw: ["open_payments"],
+    version: "PGYR2024 P01232026 and PGYR2025 P06302026",
+    dataYear: 2025,
+    raw: ["open_payments_2024", "open_payments"],
     bulk: true,
     sort: "company",
+  }),
+  d({
+    table: "open_payments_research",
+    title: "Open Payments, research payments (one row per payment record)",
+    publisher: "CMS",
+    url: RAW.open_payments.url,
+    version: "PGYR2025 P06302026",
+    dataYear: 2025,
+    raw: ["open_payments"],
+    gold: false,
+    sort: "company, record_id",
+  }),
+  d({
+    table: "open_payments_ownership",
+    title: "Open Payments, ownership and investment interests held by physicians and their families",
+    publisher: "CMS",
+    url: RAW.open_payments.url,
+    version: "PGYR2025 P06302026",
+    dataYear: 2025,
+    raw: ["open_payments"],
+    gold: false,
+    sort: "company, record_id",
   }),
   d({
     table: "providers",

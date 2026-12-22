@@ -1,5 +1,5 @@
 /**
- * Runs the real pipeline/sql/provider_domains.sql against the published release Parquet.
+ * Runs the real pipeline/sql/provider_endpoint_domains.sql against the published release Parquet.
  * Inputs are cached in .data/test-cache/<data_version>/ (gitignored); the first run of each release
  * needs the network. Cases the published data cannot isolate run against a small synthetic fixture.
  */
@@ -17,7 +17,7 @@ let db: DuckDBConnection;
 const one = async (sql: string) => (await db.runAndReadAll(sql)).getRows()[0][0];
 const count = async (from: string) => Number(await one(`SELECT count(*) FROM ${from}`));
 const tableSql = (parquet: string) =>
-  readFileSync(join(root, "pipeline", "sql", "provider_domains.sql"), "utf8").replaceAll("{{parquet}}", parquet);
+  readFileSync(join(root, "pipeline", "sql", "provider_endpoint_domains.sql"), "utf8").replaceAll("{{parquet}}", parquet);
 
 beforeAll(async () => {
   const { data_version } = await (await fetch(`${origin}/latest.json`)).json();
@@ -52,7 +52,7 @@ test("has the published columns and types", async () => {
   const rows = (await db.runAndReadAll("DESCRIBE pd")).getRows();
   expect(rows.map(r => [r[0], r[1]])).toEqual([
     ["npi", "BIGINT"],
-    ["registrable_domain", "VARCHAR"],
+    ["domain_tail", "VARCHAR"],
     ["entity_type", "VARCHAR"],
     ["endpoint_types", "VARCHAR"],
     ["npi_count", "INTEGER"],
@@ -61,26 +61,26 @@ test("has the published columns and types", async () => {
   ]);
 });
 
-test("reduces to registrable domain", async () => {
-  expect(await count("pd WHERE len(str_split(registrable_domain, '.')) <> 2")).toBe(0);
-  expect(await count("pd WHERE registrable_domain = 'kp.org'")).toBeGreaterThan(0);
-  expect(await count("pd WHERE registrable_domain = 'careepicwest.kp.org'")).toBe(0);
+test("reduces to the domain tail (last two labels)", async () => {
+  expect(await count("pd WHERE len(str_split(domain_tail, '.')) <> 2")).toBe(0);
+  expect(await count("pd WHERE domain_tail = 'kp.org'")).toBeGreaterThan(0);
+  expect(await count("pd WHERE domain_tail = 'careepicwest.kp.org'")).toBe(0);
 });
 
 test("normalises case and trailing dot", async () => {
-  expect(await count("pd WHERE registrable_domain <> lower(registrable_domain) OR registrable_domain LIKE '%.'")).toBe(0);
+  expect(await count("pd WHERE domain_tail <> lower(domain_tail) OR domain_tail LIKE '%.'")).toBe(0);
 });
 
 test("excludes unusable endpoints", async () => {
-  expect(await count(`pd WHERE registrable_domain IS NULL
-    OR registrable_domain NOT LIKE '%.%'
-    OR regexp_full_match(registrable_domain, '[0-9.]+')
-    OR registrable_domain IN ('localhost')
-    OR NOT regexp_full_match(registrable_domain, '[\\p{L}\\p{N}_-]+[.][\\p{L}\\p{N}_-]+')`)).toBe(0); // typos such as "kp,org"
+  expect(await count(`pd WHERE domain_tail IS NULL
+    OR domain_tail NOT LIKE '%.%'
+    OR regexp_full_match(domain_tail, '[0-9.]+')
+    OR domain_tail IN ('localhost')
+    OR NOT regexp_full_match(domain_tail, '[\\p{L}\\p{N}_-]+[.][\\p{L}\\p{N}_-]+')`)).toBe(0); // typos such as "kp,org"
 });
 
 test("grain is unique per (npi, domain) with sorted distinct endpoint types", async () => {
-  expect(await count("(SELECT npi, registrable_domain FROM pd GROUP BY 1, 2 HAVING count(*) > 1)")).toBe(0);
+  expect(await count("(SELECT npi, domain_tail FROM pd GROUP BY 1, 2 HAVING count(*) > 1)")).toBe(0);
   expect(await count("pd WHERE endpoint_types LIKE '%,%'")).toBeGreaterThan(0);
   expect(await count(`pd WHERE endpoint_types <> array_to_string(list_sort(list_distinct(str_split(endpoint_types, ','))), ',')
     OR endpoint_types LIKE '% %'`)).toBe(0);
@@ -88,14 +88,14 @@ test("grain is unique per (npi, domain) with sorted distinct endpoint types", as
 
 test("shared_domain matches npi_count", async () => {
   expect(await count("pd WHERE shared_domain <> (npi_count >= 50) OR shared_domain IS NULL")).toBe(0);
-  expect(await count(`(SELECT registrable_domain FROM pd GROUP BY 1
+  expect(await count(`(SELECT domain_tail FROM pd GROUP BY 1
     HAVING count(DISTINCT npi_count) > 1 OR min(npi_count) <> count(DISTINCT npi))`)).toBe(0);
 });
 
 test("flags vendor domains only", async () => {
   for (const [domain, vendor] of [["epichosted.com", true], ["athenahealth.com", true], ["cerner.com", true], ["kp.org", false], ["vumc.org", false]] as const) {
-    expect(await count(`pd WHERE registrable_domain = '${domain}'`)).toBeGreaterThan(0);
-    expect(await count(`pd WHERE registrable_domain = '${domain}' AND is_known_vendor IS DISTINCT FROM ${vendor}`)).toBe(0);
+    expect(await count(`pd WHERE domain_tail = '${domain}'`)).toBeGreaterThan(0);
+    expect(await count(`pd WHERE domain_tail = '${domain}' AND is_known_vendor IS DISTINCT FROM ${vendor}`)).toBe(0);
   }
 });
 
@@ -118,7 +118,7 @@ test("fixture: bare hosts, URLs with '@', format_matches and NPIs absent from pr
     await db.run(`COPY (SELECT * FROM (VALUES (1::BIGINT, 'O'), (2, 'I'), (3, 'O')) t(npi, entity_type))
       TO '${dir}/providers.parquet' (FORMAT parquet)`);
     const rows = (await db.runAndReadAll(
-      `SELECT npi::INTEGER, registrable_domain, entity_type, endpoint_types FROM (${tableSql(dir)}) ORDER BY npi`,
+      `SELECT npi::INTEGER, domain_tail, entity_type, endpoint_types FROM (${tableSql(dir)}) ORDER BY npi`,
     )).getRows();
     expect(rows).toEqual([
       [1, "example.org", "O", "REST,SOAP"],

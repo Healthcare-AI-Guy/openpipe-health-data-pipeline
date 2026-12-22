@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { DuckDBInstance } from "@duckdb/node-api";
 import { readdirSync } from "node:fs";
-import { npiMacro } from "./quality";
+import { npiColumns, npiMacro } from "./quality";
 import { relationships } from "./relationships";
 import tables from "./schema.json";
 import { BUILD_DATASETS } from "./sources";
@@ -21,6 +21,12 @@ test("every join refers to columns in the published schema", () => {
     expect(r.fields.length).toBe(r.columns.length);
     for (const field of r.fields) expect(columns.get(r.child)).toContain(field);
     for (const field of r.columns) expect(columns.get(r.parent)).toContain(field);
+  }
+});
+
+test("every NPI column in the schema is validated", () => {
+  for (const t of tables) for (const name of Object.keys(t.columns)) {
+    if (name === "npi" || name.endsWith("_npi")) expect(npiColumns).toContain(name);
   }
 });
 

@@ -15,7 +15,7 @@ const required = new Set([
   "marketplace_plans.marketplace_networks", "marketplace_network_members.marketplace_networks",
   "pubmed_coauthors.providers", "marketplace_providers.marketplace_plans", "benefit_advisers.employer_health_plans", "hospital_rates.hospitals",
   "covered_entity_npis.covered_entities", "practice_labs.groups", "practice_labs.clinical_labs", "provider_changes.providers",
-  "providers.npi_registry", "nppes_locations.npi_registry", "organization_aliases.npi_registry", "provider_endpoints.npi_registry",
+  "providers.npi_registry", "nppes_locations.npi_registry", "organization_aliases.npi_registry", "provider_endpoints.npi_registry", "provider_endpoint_domains.npi_registry",
   "medicare_provider.provider_history", "medicare_service.provider_history", "partd_provider.provider_history", "partd_drug.provider_history",
   "dme_referrers.provider_history", "dme_referrer_services.provider_history", "dme_suppliers.provider_history", "dme_supplier_services.provider_history",
   "dme_referrer_services.dme_hcpcs", "dme_supplier_services.dme_hcpcs",

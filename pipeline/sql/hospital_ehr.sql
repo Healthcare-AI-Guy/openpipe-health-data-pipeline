@@ -41,6 +41,18 @@ others AS (
   )
   GROUP BY 1, 2
 ),
+-- A switch is claimed between two years that each name exactly one core EHR developer. Years between them that name both
+-- (the changeover) or have no attestation do not hide it. It is dated by the first year the new vendor was attested.
+settled AS (
+  SELECT ccn, year, vendor, lag(vendor) OVER w AS from_vendor, lag(year) OVER w AS from_year
+  FROM prim WHERE basis = 'core_product' WINDOW w AS (PARTITION BY ccn ORDER BY year)
+),
+switch AS (
+  SELECT s.ccn, s.from_vendor, min(p.year) AS change_year
+  FROM (SELECT * FROM settled WHERE from_vendor <> vendor QUALIFY row_number() OVER (PARTITION BY ccn ORDER BY year DESC) = 1) s
+  JOIN p ON p.ccn = s.ccn AND p.vendor = s.vendor AND p.is_core_ehr AND p.year > s.from_year AND p.year <= s.year
+  GROUP BY 1, 2
+),
 latest AS (SELECT * FROM prim QUALIFY row_number() OVER (PARTITION BY ccn ORDER BY year DESC) = 1)
 SELECT
   l.ccn,
@@ -53,12 +65,14 @@ SELECT
   CAST(l.developer_count AS SMALLINT) AS developer_count,
   CAST(l.product_count AS SMALLINT) AS product_count,
   o.other_vendors,
-  prev.vendor AS previous_vendor,
-  -- Only claimed when both years name exactly one core EHR developer; otherwise a "change" is just a
-  -- different vendor winning the product count. NULL when the two years cannot be compared.
-  CASE WHEN prev.basis = 'core_product' AND l.basis = 'core_product' THEN prev.vendor <> l.vendor END AS vendor_changed,
+  coalesce(w.from_vendor, prev.vendor) AS previous_vendor,
+  -- NULL when the latest year is ambiguous or there is no earlier year to compare with.
+  CASE WHEN w.ccn IS NOT NULL THEN true WHEN l.basis = 'core_product' AND t.from_vendor IS NOT NULL THEN false END AS vendor_changed,
+  w.change_year,
   l.cehrt_id,
-  'CMS Promoting Interoperability attestation, program year ' || l.year || ', decoded by ONC against the CHPL' AS source
+  'CMS Promoting Interoperability attestation, program year ' || l.year || ', decoded against the ONC CHPL' AS source
 FROM latest l
 LEFT JOIN others o ON o.ccn = l.ccn AND o.year = l.year
+LEFT JOIN switch w ON w.ccn = l.ccn
+LEFT JOIN settled t ON t.ccn = l.ccn AND t.year = l.year
 LEFT JOIN prim prev ON prev.ccn = l.ccn AND prev.year = l.year - 1

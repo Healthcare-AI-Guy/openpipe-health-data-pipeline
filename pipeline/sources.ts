@@ -517,6 +517,12 @@ export const RAW: Record<string, Raw> = {
     file: "onc_pi_chpl.csv",
     url: "https://healthit.gov/wp-content/uploads/data/datasets/hospital-promoting-interoperability-chpl-linkage.csv",
   },
+  // The newest program year, which ONC has not decoded yet: CMS's certification IDs, looked up in CHPL.
+  pi_hospital: {
+    file: "pi_hospital.csv",
+    url: `${PD}/5462b19a756c53c1becccf13787d9157_1792600002/Promoting_Interoperability-Hospital.csv`,
+    fetch: { script: "pipeline/fetch/hospital-cehrt.ts", outputs: ["pi_hospital/products.csv"] },
+  },
   // Medicare cost reports (form 2552-10), alphanumeric worksheet values: S-2 names the chain home office.
   hcris_alpha: {
     file: "hcris_hosp10_fy2024.zip",
@@ -1141,9 +1147,9 @@ export const DATASETS: Dataset[] = [
     title: "Certified Health IT Reported by Hospitals for Promoting Interoperability (CMS attestations joined to ONC CHPL)",
     publisher: "ASTP/ONC (from CMS Promoting Interoperability + CHPL)",
     url: RAW.onc_pi_chpl.url,
-    version: "updated January 2026, program years 2023-2024",
-    dataYear: 2024,
-    raw: ["onc_pi_chpl"],
+    version: "program years 2023-2024 (ONC, January 2026) and 2025 (CMS, November 2026)",
+    dataYear: 2025,
+    raw: ["onc_pi_chpl", "pi_hospital"],
     sort: "ccn, year",
   }),
   d({
@@ -1151,8 +1157,8 @@ export const DATASETS: Dataset[] = [
     title: "Primary EHR per hospital (derived from Certified Health IT Reported by Hospitals for Promoting Interoperability)",
     publisher: "Openpipe Health (derived from ASTP/ONC and CMS)",
     url: RAW.onc_pi_chpl.url,
-    version: "updated January 2026, program years 2023-2024",
-    dataYear: 2024,
+    version: "program years 2023-2024 (ONC, January 2026) and 2025 (CMS, November 2026)",
+    dataYear: 2025,
     raw: [],
     after: ["hospital_ehr_products"],
   }),

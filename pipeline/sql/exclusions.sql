@@ -7,7 +7,7 @@
 -- never had one), which becomes NULL. The source has no row id, so id is a row number in a fixed
 -- order (it changes when the file is reloaded).
 SELECT
-  row_number() OVER (ORDER BY e."EXCLDATE", e."STATE", e."LASTNAME", e."FIRSTNAME", e."MIDNAME", e."BUSNAME", e."EXCLTYPE", e."NPI", e."ZIP", e."ADDRESS", e."DOB") AS id,
+  row_number() OVER (ORDER BY e."EXCLDATE", e."STATE", e."LASTNAME", e."FIRSTNAME", e."MIDNAME", e."BUSNAME", e."EXCLTYPE", e."NPI", e."ZIP", e."ADDRESS", e."DOB", e."GENERAL", e."SPECIALTY") AS id,
   CASE WHEN nullif(trim(e."BUSNAME"), '') IS NOT NULL THEN 'organization' ELSE 'individual' END AS entity_type,
   coalesce(nullif(trim(e."BUSNAME"), ''), nullif(trim(concat_ws(' ', e."FIRSTNAME", e."MIDNAME", e."LASTNAME")), ''), 'UNKNOWN') AS name,
   nullif(trim(e."LASTNAME"), '') AS last_name,

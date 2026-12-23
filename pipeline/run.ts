@@ -74,7 +74,7 @@ function ensureRaw(key: string) {
     if (existsSync(target)) continue;
     log(key, `extracting ${e.member}`);
     // Stream the one member we need; the archives hold PDFs and side files we never read.
-    const r = spawnSync("sh", ["-c", 'unzip -p "$1" "$2" > "$3"', "sh", file, e.member, `${target}.part`], {
+    const r = spawnSync("sh", ["-c", 'unzip -pC "$1" "$2" > "$3"', "sh", file, e.member, `${target}.part`], {
       stdio: "inherit",
     });
     if (r.status !== 0) throw new Error(`unzip failed: ${file}`);

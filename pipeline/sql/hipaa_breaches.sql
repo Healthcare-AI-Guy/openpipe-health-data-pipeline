@@ -8,7 +8,7 @@
 -- file is reloaded). The entity is named as it reported itself; there is no NPI or CCN.
 -- The header is replaced: two of the export's column names are Java object ids.
 SELECT
-  row_number() OVER (ORDER BY strptime(b.submitted, '%m/%d/%Y'), b.entity_name, b.state, b.individuals, b.breach_type, b.location, b.portal_tab) AS id,
+  row_number() OVER (ORDER BY strptime(b.submitted, '%m/%d/%Y'), b.entity_name, b.state, b.individuals, b.breach_type, b.location, b.portal_tab, b.description) AS id,
   trim(b.entity_name) AS entity_name,
   CASE WHEN regexp_matches(b.state, '^[A-Z]{2}$') THEN b.state END AS state,
   CASE b.entity_type WHEN 'Healthcare Provider' THEN 'provider' WHEN 'Health Plan' THEN 'health_plan'

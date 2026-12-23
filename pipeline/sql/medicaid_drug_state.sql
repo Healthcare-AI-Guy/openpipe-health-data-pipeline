@@ -9,16 +9,8 @@
 --      there, so brand_name and generic_name join to the Part D tables. name_source says which spelling a row got.
 -- The name key folds case, punctuation, "Hydrochloride"/"HCl" and "A and B"/"A/B".
 WITH fda AS (
-  SELECT
-    lpad(split_part(r.product_ndc, '-', 1), 5, '0') || lpad(split_part(r.product_ndc, '-', 2), 4, '0') AS ndc9,
-    trim(r.brand_name) AS brand_name,
-    trim(r.generic_name) AS generic_name,
-    trim(r.labeler_name) AS labeler,
-    list_aggregate(list_sort(list_transform(r.active_ingredients, lambda x: x.name)), 'string_agg', '/') AS ingredients
-  -- The file is one JSON object of about 250 MB. A limit near 2 GB makes DuckDB issue a read that macOS rejects.
-  FROM (SELECT unnest(results) AS r FROM read_json('{{raw}}/fda_ndc/ndc.json', maximum_object_size = 1000000000))
-  WHERE r.brand_name IS NOT NULL OR r.generic_name IS NOT NULL
-  QUALIFY row_number() OVER (PARTITION BY ndc9 ORDER BY r.product_ndc, r.brand_name NULLS LAST, r.generic_name NULLS LAST, r.labeler_name NULLS LAST, r.product_id) = 1
+  -- Today's FDA directory plus the products it has dropped (pipeline/fetch/fda-ndc.ts).
+  FROM read_parquet('{{raw}}/fda_ndc/names.parquet')
 ),
 fda_keyed AS (
   SELECT *,
@@ -70,7 +62,7 @@ names AS (
   LEFT JOIN partd_brand b ON b.k = f.brand_key
   LEFT JOIN partd_generic g ON g.k = f.generic_key
   LEFT JOIN partd_generic i ON i.k = f.ingredient_key
-  -- Not in the FDA directory (discontinued products): a short SDUD name that is exactly a Part D brand is safe to use.
+  -- Never seen in the FDA directory (discontinued years ago): a short SDUD name that is exactly a Part D brand is safe to use.
   LEFT JOIN partd_brand p ON f.ndc9 IS NULL AND length(n.product_name) < 10
     AND p.k = trim(regexp_replace(regexp_replace(replace(upper(n.product_name), '-', ' '), '[^A-Z0-9/]+', ' ', 'g'), ' +', ' ', 'g'))
 )

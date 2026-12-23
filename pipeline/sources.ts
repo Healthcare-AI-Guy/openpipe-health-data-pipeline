@@ -862,15 +862,15 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
     "released": "2026-11-09"
   },
   "pending_physicians": {
-    "url": "https://data.cms.gov/sites/default/files/2026-12/b3c1b3b0-360e-4432-ae59-9ebe9713de38/PendingInitialLandTsPhysicians_20261210.csv",
-    "released": "2026-12-11",
-    "period": "2026-12-05",
+    "url": "https://data.cms.gov/sites/default/files/2026-12/7d90ff51-ef63-4717-a041-b27e68dc55b3/PendingInitialLandTsPhysicians_20261221.csv",
+    "released": "2026-12-22",
+    "period": "2026-12-19",
     "originalPeriod": "2026-11-28"
   },
   "pending_non_physicians": {
-    "url": "https://data.cms.gov/sites/default/files/2026-12/0e1861d3-6ee5-49de-adc3-52bfe6ae18c3/PendingInitialLandTsNonPhysicians_20261210.csv",
-    "released": "2026-12-11",
-    "period": "2026-12-05",
+    "url": "https://data.cms.gov/sites/default/files/2026-12/f46cde8b-d35b-44bd-aa15-9a5d776fe59b/PendingInitialLandTsNonPhysicians_20261221.csv",
+    "released": "2026-12-22",
+    "period": "2026-12-19",
     "originalPeriod": "2026-11-28"
   },
   "dme_supplier_locations": {
@@ -899,23 +899,35 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "fac_hrsa_sites": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
-    "period": "retrieved 2026-12-21T22:26:30.321Z"
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
   },
   "hrsa_hpsa_pc": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
-    "period": "retrieved 2026-12-21T22:26:30.321Z"
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
   },
   "hrsa_hpsa_mh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
-    "period": "retrieved 2026-12-21T22:26:30.321Z"
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
   },
   "hrsa_hpsa_dh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
-    "period": "retrieved 2026-12-21T22:26:30.321Z"
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
   },
   "risk_ocr_breaches": {
     "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-    "period": "retrieved 2026-12-22T03:00:29.568Z"
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
+  },
+  "california_mcn": {
+    "url": "https://hcai.ca.gov/affordability/ohca/assess-market-consolidation/material-change-transaction-notices-mcn-and-cost-and-market-impact-review-cmir/",
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
+  },
+  "oregon_hcmo": {
+    "url": "https://www.oregon.gov/oha/HPA/HP/Pages/HCMO-transaction-notices-and-reviews.aspx",
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
+  },
+  "hrsa_340b": {
+    "url": "https://340bopais.hrsa.gov/Reports",
+    "period": "retrieved 2026-12-23T03:00:28.341Z"
   }
 } /* end refresh pins */;
 export const ORIGINAL_RAW_URLS = Object.fromEntries(Object.entries(RAW).map(([key, raw]) => [key, raw.url]));

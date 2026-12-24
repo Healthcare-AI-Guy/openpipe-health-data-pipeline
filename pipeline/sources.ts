@@ -838,10 +838,12 @@ export const RAW: Record<string, Raw> = {
 export type RefreshPin = { url: string; released?: string; period?: string; originalPeriod?: string };
 export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   "cdc_places_county": {
-    "url": "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv"
+    "url": "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv",
+    "period": "retrieved 2026-12-23T22:03:03.763Z"
   },
   "cdc_places_zcta": {
-    "url": "https://data.cdc.gov/api/v3/views/kee5-23sr/export.csv"
+    "url": "https://data.cdc.gov/api/v3/views/kee5-23sr/export.csv",
+    "period": "retrieved 2026-12-23T22:03:03.763Z"
   },
   "facility_affiliation": {
     "url": "https://data.cms.gov/provider-data/sites/default/files/resources/b7c4080ae144663e43353a9c35cd3f53_1796422520/Facility_Affiliation.csv",
@@ -905,23 +907,23 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "fac_hrsa_sites": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-23T21:24:45.911Z"
   },
   "hrsa_hpsa_pc": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-23T21:24:45.911Z"
   },
   "hrsa_hpsa_mh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-23T21:24:45.911Z"
   },
   "hrsa_hpsa_dh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-23T21:24:45.911Z"
   },
   "risk_ocr_breaches": {
     "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-23T21:24:45.911Z"
   },
   "california_mcn": {
     "url": "https://hcai.ca.gov/affordability/ohca/assess-market-consolidation/material-change-transaction-notices-mcn-and-cost-and-market-impact-review-cmir/",
@@ -933,7 +935,47 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "hrsa_340b": {
     "url": "https://340bopais.hrsa.gov/Reports",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-23T21:24:45.911Z"
+  },
+  "open_payments_2024": {
+    "url": "https://download.cms.gov/openpayments/PGYR2024_P06302026_06032026.zip",
+    "period": "retrieved 2026-12-23T22:00:53.111Z"
+  },
+  "sdud_2024": {
+    "url": "https://download.medicaid.gov/data/sdud2024_updated11242026.csv",
+    "period": "retrieved 2026-12-23T22:00:53.287Z"
+  },
+  "sdud_2025": {
+    "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+    "period": "retrieved 2026-12-23T22:00:54.034Z"
+  },
+  "ma_cpsc": {
+    "url": "https://www.cms.gov/files/zip/monthly-enrollment-cpsc-december-2026.zip",
+    "period": "retrieved 2026-12-23T22:00:59.946Z"
+  },
+  "hcpcs_level_ii": {
+    "url": "https://www.cms.gov/files/zip/october-2024-alpha-numeric-hcpcs-file.zip",
+    "period": "retrieved 2026-12-23T22:03:03.763Z"
+  },
+  "irs990_hospitals": {
+    "url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+    "period": "retrieved 2026-12-23T22:03:03.763Z"
+  },
+  "hcris_alpha": {
+    "url": "https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP",
+    "period": "retrieved 2026-12-23T22:03:03.763Z"
+  },
+  "lantern_endpoints": {
+    "url": "https://lantern.healthit.gov/api/daily/download",
+    "period": "retrieved 2026-12-23T22:37:58.418Z"
+  },
+  "lantern": {
+    "url": "https://lantern.healthit.gov/api/organizations/v1",
+    "period": "retrieved 2026-12-23T22:37:58.418Z"
+  },
+  "florida_asc": {
+    "url": "https://quality.healthfinder.fl.gov/Facility-Provider/ASC?type=1",
+    "period": "retrieved 2026-12-23T22:37:58.418Z"
   }
 } /* end refresh pins */;
 export const ORIGINAL_RAW_URLS = Object.fromEntries(Object.entries(RAW).map(([key, raw]) => [key, raw.url]));

@@ -2190,12 +2190,12 @@ export const DATASETS: Dataset[] = [
   d({
     table: "health_funding", title: "SEC Form D fundraising by private health companies",
     publisher: "US Securities and Exchange Commission", url: RAW.form_d.url, version: "Filings since 2008, updated each business day", dataYear: 2026,
-    raw: ["form_d"], after: ["providers"], gold: false, sort: "first_filed, offering_id",
+    raw: ["form_d"], after: ["providers"], sort: "first_filed, offering_id",
   }),
   d({
     table: "health_funding_people", title: "Executives and directors named on health company Form D filings",
     publisher: "US Securities and Exchange Commission", url: RAW.form_d.url, version: "Filings since 2008, updated each business day", dataYear: 2026,
-    raw: ["form_d"], after: ["health_funding"], gold: false, sort: "offering_id, person_seq",
+    raw: ["form_d"], after: ["health_funding"], sort: "offering_id, person_seq",
   }),
   d({
     table: "pubmed_coauthors", title: "PubMed coauthor pairs with candidate clinician matches",

@@ -702,6 +702,11 @@ export const RAW: Record<string, Raw> = {
     url: "https://api.reporter.nih.gov/v2/projects/search",
     fetch: { script: "pipeline/fetch/nih.ts" },
   },
+  form_d: {
+    file: "form_d.parquet",
+    url: "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+    fetch: { script: "pipeline/fetch/form-d.ts", outputs: ["form_d_people.parquet"] },
+  },
   // ---------- clinician productivity, site of service, DME, opt-outs and labs ----------
   // Physician Fee Schedule Relative Value File: one release per quarter (A to D), listed at
   // https://www.cms.gov/medicare/payment/fee-schedules/physician/pfs-relative-value-files
@@ -2181,6 +2186,16 @@ export const DATASETS: Dataset[] = [
     table: "transaction_notices", title: "California, Massachusetts and Oregon health care transaction notices",
     publisher: "CA OHCA, MA HPC and Oregon Health Authority", url: RAW.oregon_hcmo.url, version: "Public state transaction review lists", dataYear: 2026,
     raw: ["oregon_hcmo", "california_mcn", "massachusetts_mcn"], gold: false,
+  }),
+  d({
+    table: "health_funding", title: "SEC Form D fundraising by private health companies",
+    publisher: "US Securities and Exchange Commission", url: RAW.form_d.url, version: "Filings since 2008, updated each business day", dataYear: 2026,
+    raw: ["form_d"], after: ["providers"], gold: false, sort: "first_filed, offering_id",
+  }),
+  d({
+    table: "health_funding_people", title: "Executives and directors named on health company Form D filings",
+    publisher: "US Securities and Exchange Commission", url: RAW.form_d.url, version: "Filings since 2008, updated each business day", dataYear: 2026,
+    raw: ["form_d"], after: ["health_funding"], gold: false, sort: "offering_id, person_seq",
   }),
   d({
     table: "pubmed_coauthors", title: "PubMed coauthor pairs with candidate clinician matches",

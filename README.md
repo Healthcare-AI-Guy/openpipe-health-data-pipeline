@@ -2,7 +2,7 @@
 
 ![Openpipe game: two to five coins](https://github.com/user-attachments/assets/01c57828-07d9-4539-b306-b24d0c926b65)
 
-**Open-source healthcare data pipeline.** Build a US healthcare warehouse with 147 tables, or query individual files without an account.
+**Open-source healthcare data pipeline.** Build a US healthcare warehouse with 149 tables, or query individual files without an account.
 
 We join clinician, hospital, ownership, Medicare, Medicaid and Marketplace records so you don’t have to scrape CMS. Every table has a [SQL query](pipeline/sql) and a [source definition](pipeline/sources.ts). Run them locally, change the joins or use our free hosted API with your own app or AI agent.
 
@@ -32,7 +32,7 @@ Open `.data/openpipe.duckdb` in [DuckDB](https://duckdb.org/). The views read th
 
 The published snapshot contains 153 Parquet files totaling 3.88 GB. The pipeline checks each SHA-256 checksum. The [release manifest](https://data.openpipe.health/releases/c204d427df8d261ca5141bda0717c567b925e2ef63794e077aafc81f43e50b49/manifest.json) records the source, version, file size, row count and checksum for each file. DuckDB creates one view for each of the 144 primary tables. Six extra files speed up queries for Marketplace plans, Part D prescriptions, Medicaid enrollment and provider practice locations.
 
-The current source build covers 147 tables, including two derived Marketplace tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
+The current source build covers 149 tables, including two derived Marketplace tables. It uses an 8 GB DuckDB memory limit by default and needs tens of gigabytes of disk space. North Carolina filings require `pdftotext`. SEC Form D needs `SEC_USER_AGENT` set to your name and email. For 340B, install Chromium or set `HRSA_340B_EXPORT` to the [HRSA covered entity JSON export](https://340bopais.hrsa.gov/Reports) ZIP file. Publishers can replace files, remove URLs or update their APIs. The pipeline caches downloads under `.data/raw`. Set `PIPELINE_DATA_DIR` to a new directory to start fresh or keep two versions side by side. Use `PIPELINE_MEMORY` and `PIPELINE_THREADS` to tune DuckDB.
 
 ### Marketplace networks
 

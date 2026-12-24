@@ -2196,7 +2196,7 @@ export const DATASETS: Dataset[] = [
   }),
   d({
     table: "fda_ai_devices", title: "AI-enabled medical devices authorized by the FDA",
-    publisher: "FDA", url: RAW.fda_ai_devices.url, version: "FDA list of AI-enabled medical devices, checked weekly", dataYear: 2026,
+    publisher: "FDA", url: RAW.fda_ai_devices.url, version: "FDA list updated 2026-12-09, decisions through 2026-09-30", dataYear: 2026,
     raw: ["fda_ai_devices"], after: ["fda_device_510k", "fda_device_recalls", "health_funding"], sort: "decision_date, submission_number",
   }),
   d({

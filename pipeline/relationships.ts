@@ -35,6 +35,7 @@ export const relationships = [
   ["cdc_places_zcta", "zip5", zips],
   ["nucc_taxonomy", "taxonomy_code", "providers"],
   ["fda_device_510k", "k_number", "fda_device_recalls fda_device_registrations"],
+  ["fda_device_510k", "k_number", "fda_ai_devices", "submission_number"],
   ["npi_registry", "npi", "providers nppes_locations organization_aliases provider_endpoints provider_endpoint_domains provider_history"],
   ["providers", "npi", "nppes_locations organization_aliases provider_endpoints provider_endpoint_domains provider_history"],
   ["provider_history", "npi, year", "medicare_provider medicare_service partd_provider partd_drug dme_referrers dme_referrer_services dme_suppliers dme_supplier_services"],

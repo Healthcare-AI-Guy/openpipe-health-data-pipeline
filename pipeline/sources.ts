@@ -829,6 +829,8 @@ export const RAW: Record<string, Raw> = {
     url: "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0001-of-0002.json.zip",
     fetch: { script: "pipeline/fetch/openfda-batch6.ts" },
   },
+  // The FDA's own list of AI-enabled devices, updated every few months: https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices
+  fda_ai_devices: { file: "fda/ai_devices.csv", url: "https://www.fda.gov/media/178541/download?attachment", userAgent: CURL },
   openfda_batch6: {
     file: "fda/device_510k.ndjson",
     url: "https://api.fda.gov/download.json",
@@ -2191,6 +2193,11 @@ export const DATASETS: Dataset[] = [
     table: "health_funding", title: "SEC Form D fundraising by private health companies",
     publisher: "US Securities and Exchange Commission", url: RAW.form_d.url, version: "Filings since 2008, updated each business day", dataYear: 2026,
     raw: ["form_d"], after: ["providers"], sort: "first_filed, offering_id",
+  }),
+  d({
+    table: "fda_ai_devices", title: "AI-enabled medical devices authorized by the FDA",
+    publisher: "FDA", url: RAW.fda_ai_devices.url, version: "FDA list updated 2026-12-09, decisions through 2026-09-30", dataYear: 2026,
+    raw: ["fda_ai_devices"], after: ["fda_device_510k", "fda_device_recalls", "health_funding"], sort: "decision_date, submission_number",
   }),
   d({
     table: "health_funding_people", title: "Executives and directors named on health company Form D filings",

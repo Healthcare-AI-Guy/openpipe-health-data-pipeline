@@ -914,19 +914,19 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "fac_hrsa_sites": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
-    "period": "retrieved 2026-12-23T21:24:45.911Z"
+    "period": "retrieved 2026-12-25T03:04:29.454Z"
   },
   "hrsa_hpsa_pc": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
-    "period": "retrieved 2026-12-23T21:24:45.911Z"
+    "period": "retrieved 2026-12-25T03:04:29.454Z"
   },
   "hrsa_hpsa_mh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
-    "period": "retrieved 2026-12-23T21:24:45.911Z"
+    "period": "retrieved 2026-12-25T03:04:29.454Z"
   },
   "hrsa_hpsa_dh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
-    "period": "retrieved 2026-12-23T21:24:45.911Z"
+    "period": "retrieved 2026-12-25T03:04:29.454Z"
   },
   "risk_ocr_breaches": {
     "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
@@ -934,7 +934,7 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "california_mcn": {
     "url": "https://hcai.ca.gov/affordability/ohca/assess-market-consolidation/material-change-transaction-notices-mcn-and-cost-and-market-impact-review-cmir/",
-    "period": "retrieved 2026-12-23T03:00:28.341Z"
+    "period": "retrieved 2026-12-25T03:04:29.454Z"
   },
   "oregon_hcmo": {
     "url": "https://www.oregon.gov/oha/HPA/HP/Pages/HCMO-transaction-notices-and-reviews.aspx",
@@ -942,7 +942,7 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "hrsa_340b": {
     "url": "https://340bopais.hrsa.gov/Reports",
-    "period": "retrieved 2026-12-23T21:24:45.911Z"
+    "period": "retrieved 2026-12-25T03:04:29.454Z"
   },
   "open_payments_2024": {
     "url": "https://download.cms.gov/openpayments/PGYR2024_P06302026_06032026.zip",
@@ -983,6 +983,1879 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   "florida_asc": {
     "url": "https://quality.healthfinder.fl.gov/Facility-Provider/ASC?type=1",
     "period": "retrieved 2026-12-23T22:37:58.418Z"
+  },
+  "qhp_105_01": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_03": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_01": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_FACILITY_OK1_BAV_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_02": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_FACILITY_OK1_BVP_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_04": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-4.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_03": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_FACILITY_TX1_BAV_3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_03": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_FACILITY_OK1_EPP_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_01": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_FACILITY_TX1_BAV_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_02": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_FACILITY_TX1_BAV_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_07": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-7.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_06": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-6.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_02": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_04": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_GROUP_OK1_BAV_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_09": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-9.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_05": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-5.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_04": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_FACILITY_TX1_BFT_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_06": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_05": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_GROUP_OK1_BVP_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_10": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-10.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_08": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-8.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_05": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_12": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-12.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_06": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_GROUP_OK1_EPP_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_13": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-13.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_07": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_09": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_5.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_15": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-15.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_08": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_4.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_07": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_INDIVIDUAL_OK1_BAV_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_01": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/medical_provider_FACILITY_MT1_BLC_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_18": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_16": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-16.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_10": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_6.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_02": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/medical_provider_FACILITY_MT1_PPO_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_12": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_8.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_21": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-21.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_19": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-19.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_03": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/medical_provider_GROUP_MT1_BLC_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_24": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-24.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_08": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_INDIVIDUAL_OK1_BVP_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_11": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-11.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_11": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_7.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_04": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/medical_provider_GROUP_MT1_PPO_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_15": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BFT_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_05": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/medical_provider_INDIVIDUAL_MT1_BLC_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_13": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BAV_9.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_22": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-22.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_14": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_GROUP_TX1_BFT_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_14": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-14.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_27": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-27.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_09": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_INDIVIDUAL_OK1_BVP_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_18": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_17": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-17.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_10": {
+    "url": "https://www.bcbsok.com/aca-json/ok/medical_provider_INDIVIDUAL_OK1_EPP_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_01": {
+    "url": "https://emihealth.com/services/providerdata/providerdataAL.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_20": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-20.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_16": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_30": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-30.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_06": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/medical_provider_INDIVIDUAL_MT1_PPO_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_17": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_25": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-25.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_21": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_6.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_23": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-23.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_19": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_4.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_11": {
+    "url": "https://www.bcbsok.com/aca-json/ok/dental_provider_ok-1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_24": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_9.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_26": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-26.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_20": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_5.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_33": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-33.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_07": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/dental_provider_mt-1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_22": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_7.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_29": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-29.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_27": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_12.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_36": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-36.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_28": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-28.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_23": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_8.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_32": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-32.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_25": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_10.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_074_12": {
+    "url": "https://www.bcbsok.com/aca-json/ok/dental_provider_ok-2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_058_08": {
+    "url": "https://www.bcbsmt.com/aca-json/mt/dental_provider_mt-2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_39": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-39.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_31": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-31.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_02": {
+    "url": "https://emihealth.com/services/providerdata/providerdataAZ.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_30": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_15.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_35": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-35.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_26": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_11.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_28": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_13.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_33": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_42": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-42.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_38": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-38.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_34": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-34.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_29": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_14.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_36": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_21.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_31": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_16.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_41": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-41.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_45": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-45.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_37": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-37.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_44": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-44.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_48": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-48.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_32": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_17.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_34": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_19.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_47": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-47.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_39": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_24.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_40": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-40.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_35": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_20.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_51": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-51.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_42": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_27.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_37": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_22.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_50": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-50.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_43": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-43.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_38": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_23.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_46": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-46.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_40": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_25.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_45": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_30.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_49": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-49.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_105_52": {
+    "url": "https://planfinder.ghcscw.com/cms/provider-52.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_065_01": {
+    "url": "https://cms.Nebraskablue.com/bcbsne-providers-facility-2026.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_065_03": {
+    "url": "https://cms.Nebraskablue.com/bcbsne-providers-group-2026.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_43": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_28.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_41": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_26.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_48": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_33.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_44": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_29.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_46": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_31.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_51": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_36.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_49": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_34.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_47": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_32.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_54": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_39.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_52": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_37.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_110_01": {
+    "url": "https://api.antidotehealth.ai/antidote-provider-az-2027.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_50": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_35.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_57": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_42.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_01": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_0.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_065_04": {
+    "url": "https://cms.Nebraskablue.com/bcbsne-providers-individual-2026.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_065_05": {
+    "url": "https://cms.Nebraskablue.com/bcbsne-providers-facility-2027.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_118_01": {
+    "url": "https://api.antidotehealth.ai/antidote-provider-oh-2027.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_55": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_40.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_53": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_38.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_065_07": {
+    "url": "https://cms.Nebraskablue.com/bcbsne-providers-group-2027.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_121_01": {
+    "url": "https://api.antidotehealth.ai/antidote-provider-tx-2027.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_03": {
+    "url": "https://emihealth.com/services/providerdata/providerdataFL.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_58": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_43.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_56": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_41.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_60": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_45.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_61": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_46.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_63": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_48.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_59": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_44.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_065_08": {
+    "url": "https://cms.Nebraskablue.com/bcbsne-providers-individual-2027.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_64": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_49.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_66": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_51.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_62": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_47.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_01": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=1",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_67": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_52.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_69": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_54.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_65": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_50.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_70": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_55.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_04": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_4.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_72": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_57.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_68": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_53.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_73": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_58.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_75": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_60.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_71": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_56.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_02": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_08": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_9.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_78": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_63.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_74": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_59.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_76": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_61.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_03": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_81": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_66.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_07": {
+    "url": "https://emihealth.com/services/providerdata/providerdataMI.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_77": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_62.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_79": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_64.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_13": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_14.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_030_12": {
+    "url": "https://www22.elevancehealth.com/cms/PROVIDERS_WI_1_OF_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_84": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_69.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_06": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_7.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_80": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_65.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_16": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_17.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_05": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_5.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_82": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_67.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_030_13": {
+    "url": "https://www22.elevancehealth.com/cms/PROVIDERS_WI_2_OF_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_12": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_13.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_87": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_72.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_08": {
+    "url": "https://emihealth.com/services/providerdata/providerdataMO.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_83": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_68.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_85": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_70.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_90": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_75.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_030_17": {
+    "url": "https://www22.elevancehealth.com/cms/PROVIDERS_WI_6_OF_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_11": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_12.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_86": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_71.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_88": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_73.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_14": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_15.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_93": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_78.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_15": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_16.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_89": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_74.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_91": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_76.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_030_20": {
+    "url": "https://www22.elevancehealth.com/cms/PROVIDERS_WI_9_OF_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_plan_2027": {
+    "url": "https://download.cms.gov/marketplace-puf/2027/plan-attributes-puf.zip",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_network_2027": {
+    "url": "https://download.cms.gov/marketplace-puf/2027/network-puf.zip",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_17": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_96": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_81.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_02": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=2",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_92": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_77.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_20": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_21.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_94": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_79.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_99": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_84.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_95": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_80.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_97": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_82.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_21": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_23.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_102": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_87.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_98": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_83.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_100": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_85.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_101": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_86.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_103": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BAV_88.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_018_04": {
+    "url": "https://www.azblue.com/JSON/Provider_IN_4.JSON",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_25": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_32.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_19": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_20.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_108": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_24": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_31.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_107": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_111": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_5.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_109": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_110": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_4.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_09": {
+    "url": "https://emihealth.com/services/providerdata/providerdataNC.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_114": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_8.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_112": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_6.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_113": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_7.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_117": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_11.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_116": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_10.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_115": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_9.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_29": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_36.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_120": {
+    "url": "https://www.bcbstx.com/aca-json/tx/dental_provider_tx-1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_23": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_28.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_119": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_13.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_118": {
+    "url": "https://www.bcbstx.com/aca-json/tx/medical_provider_INDIVIDUAL_TX1_BFT_12.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_02": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_004_22": {
+    "url": "https://d3ul0st9g52g6o.cloudfront.net/ffm/providers_24.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_01": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_03": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=3",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_088_121": {
+    "url": "https://www.bcbstx.com/aca-json/tx/dental_provider_tx-2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_03": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_11": {
+    "url": "https://emihealth.com/services/providerdata/providerdataOH.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_12": {
+    "url": "https://emihealth.com/services/providerdata/providerdataOK.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_14": {
+    "url": "https://emihealth.com/services/providerdata/providerdataSC.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_15": {
+    "url": "https://emihealth.com/services/providerdata/providerdataTN.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_04": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=4",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_16": {
+    "url": "https://emihealth.com/services/providerdata/providerdataTX.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_17": {
+    "url": "https://emihealth.com/services/providerdata/providerdataUT.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_20": {
+    "url": "https://emihealth.com/services/providerdata/providerdataWI.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_008_21": {
+    "url": "https://emihealth.com/services/providerdata/providerdataWY.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_05": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=5",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_05": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_06": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=6",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_06": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_kaiser1": {
+    "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/data/or/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_04": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_079_01": {
+    "url": "https://cms-machine-readable.cambiahealth.com/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_079_02": {
+    "url": "https://cms-machine-readable.cambiahealth.com/facility_providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_07": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=7",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_079_03": {
+    "url": "https://cms-machine-readable.cambiahealth.com/group_providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_08": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=8",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_067_09": {
+    "url": "https://www.harvardpilgrim.org/cmsjson/rest/providers.json?client=cms&sid=PVJ5uYQBk4&page=9",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_09": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_08": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_109_01": {
+    "url": "https://www.solsticecare.com/v1/Providers/Cms/GetProviders.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_119_01": {
+    "url": "https://www.solsticecare.com/v1/Providers/GovExchange/OH/GetProviders.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_07": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_0_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_02": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_02.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_03": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_03.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_11": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_12": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_01": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_01.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_10": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_01": {
+    "url": "https://cmsdata.providers4you.com/providers1.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_057_01": {
+    "url": "https://enroll.pacificsource.com/MRF/MT/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_14": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_15": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_13": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_04": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_04.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_17": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_18": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_16": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_1_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_023_01": {
+    "url": "https://s3.us-west-2.amazonaws.com/prd2-directory-generation-service-machine-readable-json/ACNEXT/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_20": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_083_01": {
+    "url": "https://s3.us-west-2.amazonaws.com/prd2-directory-generation-service-machine-readable-json/FCNEXT/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_21": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_19": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_009_01": {
+    "url": "https://www.bcbsal.org/cms/data/providers_prime.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_05": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_05.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_095_01": {
+    "url": "https://ebu.intermountainhealthcare.org/shprovider/exchange.providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_06": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_06.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_02": {
+    "url": "https://cmsdata.providers4you.com/providers2.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_23": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_07": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_07.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_24": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_22": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_2_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_net1": {
+    "url": "https://data.networkhealth.com/hix/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_082_01": {
+    "url": "https://www.instilhealth.com/web/data/sc/instil-providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_26": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_094_01": {
+    "url": "https://doc.uhealthplan.utah.edu/individual/json/42261_UT_provider.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_009_02": {
+    "url": "https://www.bcbsal.org/cms/data/providers_bcbsal.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_032_01": {
+    "url": "https://www.fhcp.com/xml/Providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_27": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_025_01": {
+    "url": "https://22healthplan.com/machine-readable-files/cms-data-providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_25": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_09": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_09.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_29": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_10": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_10.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_029_01": {
+    "url": "https://apps.hf.org/applications/dn/cms_json/files/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_30": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_28": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_034_01": {
+    "url": "https://hmsa.com/search/providers/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_32": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_076_01": {
+    "url": "https://enroll.pacificsource.com/MRF/OR/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_33": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_03": {
+    "url": "https://cmsdata.providers4you.com/providers3.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_31": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_3_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_08": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_08.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_35": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_13": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_13.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_36": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_34": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_38": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_12": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_12.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_39": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_37": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_11": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_11.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_41": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_42": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_40": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_4_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_04": {
+    "url": "https://cmsdata.providers4you.com/providers4.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_081_01": {
+    "url": "https://www.southcarolinablues.com/web/data/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_16": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_16.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_15": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_15.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_44": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_45": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_43": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_071_01": {
+    "url": "https://providersearch.medmutual.com/providers.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_14": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_14.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_47": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_48": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_19": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_19.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_46": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_5_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_18": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_18.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_51": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_17": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_17.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_50": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_22": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_22.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_49": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_54": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_53": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_20": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_20.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_52": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_21": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_21.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_25": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_25.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_57": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_56": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_23": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_23.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_55": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_6_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_05": {
+    "url": "https://cmsdata.providers4you.com/providers5.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_28": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_28.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_60": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_24": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_24.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_59": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_58": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_26": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_26.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_31": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_31.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_62": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_63": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_086_01": {
+    "url": "https://www.alliantplans.com/json/ProvidersTN.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_61": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_27": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_27.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_65": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_34": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_34.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_66": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_64": {
+    "url": "https://api.centene.com/ambetter/reference/provider_facility_7_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_06": {
+    "url": "https://cmsdata.providers4you.com/providers6.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_29": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_29.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_37": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_37.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_68": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_67": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_30": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_30.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_69": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_32": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_32.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_71": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_70": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_72": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_0_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_33": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_33.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_35": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_35.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_40": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_40.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_74": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_73": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_07": {
+    "url": "https://cmsdata.providers4you.com/providers7.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_75": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_38": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_38.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_43": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_43.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_012_02": {
+    "url": "https://legacy.providerlookuponline.com/mrf/optumrx/providers/2877216/JSON_Providers_UHCEX_HIX.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_77": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_76": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_78": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_36": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_36.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_41": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_41.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_80": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_79": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_1_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_81": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_39": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_39.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_44": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_44.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_82": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_83": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_08": {
+    "url": "https://cmsdata.providers4you.com/providers8.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_84": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_42": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_42.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_85": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_86": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_87": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_026_45": {
+    "url": "https://www.bcbsfl.com/DocumentLibrary/Providers/cms/OPD_Providers_45.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_88": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_2_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_89": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_90": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_91": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_92": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_93": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_09": {
+    "url": "https://cmsdata.providers4you.com/providers9.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_95": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_94": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_96": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_3_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_97": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_98": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_99": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_100": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_101": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_102": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_10": {
+    "url": "https://cmsdata.providers4you.com/providers10.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_103": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_104": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_4_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_105": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_106": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_107": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_108": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_109": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_110": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_111": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_11": {
+    "url": "https://cmsdata.providers4you.com/providers11.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_112": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_5_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_114": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_113": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_115": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_116": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_117": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_118": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_119": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_120": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_6_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_12": {
+    "url": "https://cmsdata.providers4you.com/providers12.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_121": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_0_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_122": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_1_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_123": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_2_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_124": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_3_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_125": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_4_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_126": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_5_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_127": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_6_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_010_128": {
+    "url": "https://api.centene.com/ambetter/reference/provider_individual_7_7_0_array.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_13": {
+    "url": "https://cmsdata.providers4you.com/providers13.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_14": {
+    "url": "https://cmsdata.providers4you.com/providers14.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "qhp_006_15": {
+    "url": "https://cmsdata.providers4you.com/providers15.json",
+    "period": "retrieved 2026-12-23T23:23:57.176Z"
+  },
+  "ctgov": {
+    "url": "https://clinicaltrials.gov/api/v2/studies",
+    "period": "retrieved 2026-12-24T00:33:51.371Z"
+  },
+  "nih": {
+    "url": "https://api.reporter.nih.gov/v2/projects/search",
+    "period": "retrieved 2026-12-24T00:33:51.371Z"
+  },
+  "openfda_registrations": {
+    "url": "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0001-of-0002.json.zip",
+    "period": "retrieved 2026-12-24T00:49:34.083Z"
+  },
+  "openfda_batch6": {
+    "url": "https://api.fda.gov/download.json",
+    "period": "retrieved 2026-12-24T00:49:34.083Z"
+  },
+  "nppes": {
+    "url": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2026_V2.zip",
+    "period": "2026-12-13",
+    "originalPeriod": "2026-11-02"
   }
 } /* end refresh pins */;
 export const ORIGINAL_RAW_URLS = Object.fromEntries(Object.entries(RAW).map(([key, raw]) => [key, raw.url]));

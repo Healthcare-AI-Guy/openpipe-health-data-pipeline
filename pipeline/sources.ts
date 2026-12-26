@@ -914,19 +914,19 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "fac_hrsa_sites": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
-    "period": "retrieved 2026-12-25T03:04:29.454Z"
+    "period": "retrieved 2026-12-26T03:05:26.589Z"
   },
   "hrsa_hpsa_pc": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
-    "period": "retrieved 2026-12-25T03:04:29.454Z"
+    "period": "retrieved 2026-12-26T03:05:26.589Z"
   },
   "hrsa_hpsa_mh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
-    "period": "retrieved 2026-12-25T03:04:29.454Z"
+    "period": "retrieved 2026-12-26T03:05:26.589Z"
   },
   "hrsa_hpsa_dh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
-    "period": "retrieved 2026-12-25T03:04:29.454Z"
+    "period": "retrieved 2026-12-26T03:05:26.589Z"
   },
   "risk_ocr_breaches": {
     "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
@@ -2850,7 +2850,7 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "openfda_batch6": {
     "url": "https://api.fda.gov/download.json",
-    "period": "retrieved 2026-12-24T00:49:34.083Z"
+    "period": "retrieved 2026-12-26T03:22:21.859Z"
   },
   "nppes": {
     "url": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2026_V2.zip",

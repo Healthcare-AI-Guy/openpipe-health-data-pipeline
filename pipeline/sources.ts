@@ -914,19 +914,19 @@ export const REFRESH_PINS: Record<string, RefreshPin> = /* refresh pins */ {
   },
   "fac_hrsa_sites": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
-    "period": "retrieved 2026-12-26T03:05:26.589Z"
+    "period": "retrieved 2026-12-27T03:05:20.079Z"
   },
   "hrsa_hpsa_pc": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
-    "period": "retrieved 2026-12-26T03:05:26.589Z"
+    "period": "retrieved 2026-12-27T03:05:20.079Z"
   },
   "hrsa_hpsa_mh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
-    "period": "retrieved 2026-12-26T03:05:26.589Z"
+    "period": "retrieved 2026-12-27T03:05:20.079Z"
   },
   "hrsa_hpsa_dh": {
     "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
-    "period": "retrieved 2026-12-26T03:05:26.589Z"
+    "period": "retrieved 2026-12-27T03:05:20.079Z"
   },
   "risk_ocr_breaches": {
     "url": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",

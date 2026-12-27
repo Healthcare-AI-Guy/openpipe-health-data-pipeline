@@ -1,4 +1,4 @@
-const zips = "medicare_provider providers hospitals hospital_service_area facilities acos trial_sites trial_investigators nih_grants dme_referrers dme_suppliers optouts clinical_labs exclusions hospital_990_facilities dme_supplier_locations clinician_locations hrsa_hpsa zip_county_crosswalk fda_device_510k fda_device_recalls fda_device_registrations nppes_locations";
+const zips = "medicare_provider providers hospitals hospital_service_area facilities acos trial_sites trial_investigators nih_grants dme_referrers dme_suppliers optouts clinical_labs exclusions hospital_990_facilities dme_supplier_locations clinician_locations hrsa_hpsa zip_county_crosswalk fda_device_510k fda_device_recalls fda_device_registrations nppes_locations treatment_centers";
 const counties = "hospital_ipps facilities ma_enrollment_county medicare_enrollment_county clinical_labs hrsa_hpsa hrsa_mua zip_county_crosswalk";
 const nursing = "nursing_home_penalties nursing_home_deficiencies nursing_home_staffing nursing_home_fire_deficiencies nursing_home_inspections nursing_home_survey_summary";
 const services = "medicare_service rollup_hcpcs_state rollup_site_of_service";
@@ -33,11 +33,11 @@ export const relationships = [
   ["cdc_places_county", "county_fips", counties],
   ["census_acs_zcta", "zip5", zips + " cdc_places_zcta"],
   ["cdc_places_zcta", "zip5", zips],
-  ["nucc_taxonomy", "taxonomy_code", "providers"],
+  ["nucc_taxonomy", "taxonomy_code", "providers provider_specialties"],
   ["fda_device_510k", "k_number", "fda_device_recalls fda_device_registrations"],
   ["fda_device_510k", "k_number", "fda_ai_devices", "submission_number"],
   ["npi_registry", "npi", "providers nppes_locations organization_aliases provider_endpoints provider_endpoint_domains provider_history"],
-  ["providers", "npi", "nppes_locations organization_aliases provider_endpoints provider_endpoint_domains provider_history"],
+  ["providers", "npi", "provider_specialties medicare_ordering medicare_revalidations specialty_model_participants nppes_locations organization_aliases provider_endpoints provider_endpoint_domains provider_history"],
   ["provider_history", "npi, year", "medicare_provider medicare_service partd_provider partd_drug dme_referrers dme_referrer_services dme_suppliers dme_supplier_services"],
   ["dme_hcpcs", "hcpcs_code, year", "dme_referrer_services dme_supplier_services"],
   ["hospital_990_filings", "ein, tax_year", "hospital_990 hospital_990_people"],

@@ -288,7 +288,8 @@ SELECT
   CASE WHEN regexp_full_match(upper(trim(f.state)), '[A-Z]{2}') THEN upper(trim(f.state)) END AS state,
   CASE WHEN length(regexp_replace(f.zip, '\D', '', 'g')) >= 5 THEN left(regexp_replace(f.zip, '\D', '', 'g'), 5)
        WHEN length(regexp_replace(f.zip, '\D', '', 'g')) BETWEEN 3 AND 4 THEN lpad(regexp_replace(f.zip, '\D', '', 'g'), 5, '0') END AS zip5,
-  f.county_fips,
+  -- Connecticut swapped its counties for planning regions in 2022 and the source still mixes both: old codes become the ZIP's region.
+  CASE WHEN f.county_fips BETWEEN '09001' AND '09015' THEN coalesce(ct.county_fips_2022, f.county_fips) ELSE f.county_fips END AS county_fips,
   CASE WHEN length(regexp_replace(f.phone, '\D', '', 'g')) = 10 THEN regexp_replace(f.phone, '\D', '', 'g') END AS phone,
   -- One vocabulary across fourteen publishers' wordings. Government is tested first, so a
   -- "combination government and non-profit" operator counts as government.
@@ -334,3 +335,4 @@ LEFT JOIN pac ON pac.facility_type = f.facility_type
                     ELSE f.facility_id END
 LEFT JOIN mp ON mp.npi = f.npi AND f.facility_type = 'ambulatory_surgery_center'
 LEFT JOIN own ON own.id = f.facility_id
+LEFT JOIN read_parquet('{{parquet}}/zip_county_crosswalk.parquet') ct ON ct.zip5 = CASE WHEN length(regexp_replace(f.zip, '\D', '', 'g')) >= 5 THEN left(regexp_replace(f.zip, '\D', '', 'g'), 5) ELSE lpad(regexp_replace(f.zip, '\D', '', 'g'), 5, '0') END AND ct.state = 'CT' AND ct.is_primary_county

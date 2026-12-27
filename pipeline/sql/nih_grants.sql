@@ -7,7 +7,9 @@
 -- individual in the NPI registry with that first and family name in the organization's state, and that entry is a
 -- doctoral-level clinician (by credential or taxonomy). match_confidence:
 --   high    the registry address is in the organization's city
---   medium  same state only
+--   medium  same state only, and nobody else in the registry has that name in any state
+--           (matching names against the wrong state on purpose showed that about 80% of the others were chance)
+-- RePORTER gives each investigator one profile_id, so a profile that reaches several NPIs keeps the one 'high' NPI, or none.
 -- A unique name whose registry entry is not a doctoral-level clinician is NOT linked.
 -- Most NIH investigators are scientists without an NPI, so most rows have none.
 WITH proj AS (
@@ -51,14 +53,27 @@ uniq AS (
   GROUP BY 1, 2, 3
   HAVING count(*) = 1
 ),
+national AS (
+  SELECT first_key, last_key, count(*) AS namesakes FROM prov GROUP BY 1, 2
+),
 linked AS (
-  SELECT f.*, u.npi,
+  SELECT f.*, u.npi, n.namesakes,
     (upper(trim(f.organization.org_city)) = u.city) IS TRUE AS same_place,
     (regexp_matches(u.cred, '(^|[ ,/])(MD|DO|MBBS|PHD|PSYD|DDS|DMD|PHARMD|DPM|OD|DNP|SCD|DRPH|EDD)([ ,/]|$)')
       OR regexp_matches(coalesce(u.taxonomy_code, ''), '^(20|12|103T|1835|152W|213E)')) AS doctoral
   FROM flat f
   LEFT JOIN uniq u ON u.state = f.organization.org_state AND u.first_key = f.first_key AND u.last_key = f.last_key
     AND length(f.first_key) >= 2 AND length(f.last_key) >= 2
+  LEFT JOIN national n ON n.first_key = f.first_key AND n.last_key = f.last_key
+),
+matched AS (
+  SELECT *, CASE WHEN doctoral AND (same_place OR namesakes = 1) THEN npi END AS candidate FROM linked
+),
+person AS (
+  SELECT pi.profile_id AS profile_id,
+    CASE WHEN count(DISTINCT candidate) FILTER (WHERE same_place) = 1 THEN any_value(candidate) FILTER (WHERE same_place)
+         WHEN count(DISTINCT candidate) = 1 THEN any_value(candidate) END AS person_npi
+  FROM matched GROUP BY 1
 )
 SELECT
   row_number() OVER (ORDER BY fiscal_year, appl_id, pi.profile_id) AS id,
@@ -85,6 +100,6 @@ SELECT
   indirect_cost_amt AS indirect_cost,
   CAST(try_strptime(left(project_start_date, 10), '%Y-%m-%d') AS DATE) AS project_start_date,
   CAST(try_strptime(left(project_end_date, 10), '%Y-%m-%d') AS DATE) AS project_end_date,
-  CASE WHEN doctoral THEN npi END AS npi,
-  CASE WHEN npi IS NULL OR NOT doctoral THEN NULL WHEN same_place THEN 'high' ELSE 'medium' END AS match_confidence
-FROM linked
+  CASE WHEN candidate = person_npi THEN candidate END AS npi,
+  CASE WHEN candidate IS DISTINCT FROM person_npi OR candidate IS NULL THEN NULL WHEN same_place THEN 'high' ELSE 'medium' END AS match_confidence
+FROM matched LEFT JOIN person ON person.profile_id IS NOT DISTINCT FROM pi.profile_id

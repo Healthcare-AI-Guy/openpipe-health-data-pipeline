@@ -19,7 +19,7 @@ const RAW = join(DATA, "raw");
 const FILE = join(RAW, "nih_projects.ndjson");
 
 export const NIH_API = "https://api.reporter.nih.gov/v2/projects/search";
-export const NIH_FISCAL_YEARS = [2024, 2025, 2026];
+export const NIH_FISCAL_YEARS = [2024, 2025, 2026, 2027];
 const STATES =
   "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP".split(" ");
 const FIELDS = [

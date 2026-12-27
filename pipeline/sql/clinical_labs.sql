@@ -29,7 +29,8 @@ SELECT
   nullif(trim(CITY_NAME), '') AS city,
   CASE WHEN length(trim(STATE_CD)) = 2 THEN upper(trim(STATE_CD)) END AS state,
   CASE WHEN length(trim(ZIP_CD)) >= 5 THEN left(trim(ZIP_CD), 5) END AS zip5,
-  CASE WHEN length(trim(FIPS_STATE_CD)) = 2 AND length(trim(FIPS_CNTY_CD)) = 3 THEN trim(FIPS_STATE_CD) || trim(FIPS_CNTY_CD) END AS county_fips,
+  -- Connecticut swapped its counties for planning regions in 2022; the source still has the old codes, so use the ZIP's region.
+  coalesce(CASE WHEN trim(FIPS_STATE_CD) = '09' THEN ct.county_fips_2022 END, CASE WHEN length(trim(FIPS_STATE_CD)) = 2 AND length(trim(FIPS_CNTY_CD)) = 3 THEN trim(FIPS_STATE_CD) || trim(FIPS_CNTY_CD) END) AS county_fips,
   nullif(regexp_replace(trim(PHNE_NUM), '[^0-9]', '', 'g'), '') AS phone,
   TRY_CAST(FORM_116_TEST_VOL_CNT AS BIGINT) AS annual_test_volume,
   TRY_CAST(WVD_TEST_VOL_CNT AS BIGINT) AS waived_test_volume,
@@ -44,4 +45,5 @@ SELECT
     CASE WHEN AOA_ACRDTD_Y_MATCH_SW = 'Y' THEN 'AOA' END
   ), '') AS accredited_by
 FROM read_csv('{{raw}}/clia_labs.csv', header = true, all_varchar = true)
+LEFT JOIN read_parquet('{{parquet}}/zip_county_crosswalk.parquet') ct ON ct.zip5 = left(trim(ZIP_CD), 5) AND ct.state = 'CT' AND ct.is_primary_county
 WHERE trim(PGM_TRMNTN_CD) = '00'

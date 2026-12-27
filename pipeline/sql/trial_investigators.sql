@@ -10,7 +10,8 @@
 --     lists the person as MD or DO.
 -- match_confidence then grades the link:
 --   high    the registry address is in the same city or ZIP as the investigator's site
---   medium  same state only
+--   medium  same state only, and fewer than five people in the whole registry share the name
+--           (matching names against the wrong state on purpose showed that about half of the others were chance)
 -- A unique name whose registry entry fails the third test (a technician, a nurse with the same name) is NOT linked.
 -- No link is made on a national name match, on initials, or when two registry entries share the name.
 WITH inv AS (
@@ -36,14 +37,18 @@ uniq AS (
   GROUP BY 1, 2, 3
   HAVING count(*) = 1
 ),
+national AS (
+  SELECT first_key, last_key, count(*) AS namesakes FROM prov GROUP BY 1, 2
+),
 linked AS (
-  SELECT inv.*, u.npi,
+  SELECT inv.*, CASE WHEN n.namesakes < 5 OR upper(inv.city) = u.city OR inv.zip5 = u.zip5 THEN u.npi END AS npi,
     (upper(inv.city) = u.city OR inv.zip5 = u.zip5) IS TRUE AS same_place,
     (regexp_matches(u.cred, '(^|[ ,/])(MD|DO|MBBS|PHD|PSYD|DDS|DMD|PHARMD|DPM|OD|DNP|SCD|DRPH|EDD)([ ,/]|$)')
       OR regexp_matches(coalesce(u.taxonomy_code, ''), '^(20|12|103T|1835|152W|213E)')) AS doctoral,
     (regexp_matches(u.cred, '(^|[ ,/])(MD|DO|MBBS)([ ,/]|$)') OR coalesce(u.taxonomy_code, '') LIKE '20%') AS registry_physician
   FROM inv
   LEFT JOIN uniq u ON u.state = inv.state AND u.first_key = inv.first_key AND u.last_key = inv.last_key
+  LEFT JOIN national n ON n.first_key = inv.first_key AND n.last_key = inv.last_key
 )
 SELECT
   row_number() OVER (ORDER BY nct_id, source, name, facility, role) AS id,

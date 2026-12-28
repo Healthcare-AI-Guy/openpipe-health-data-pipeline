@@ -134,8 +134,9 @@ SELECT
   CAST(count(*) OVER (PARTITION BY r.system_id) AS INTEGER) AS system_hospitals,
   r.ho_name AS reported_name,
   r.ho_number AS reported_number,
-  r.ho_city AS home_office_city,
-  CASE WHEN regexp_matches(r.ho_state, '^[A-Z]{2}$') THEN r.ho_state END AS home_office_state,
+  -- Most hospitals of these two report a regional office, so the parent's own city, as filed by it, is given instead.
+  CASE r.system_id WHEN '269008' THEN 'ST. LOUIS' WHEN '37H009' THEN 'CHESTERFIELD' ELSE r.ho_city END AS home_office_city,
+  CASE WHEN r.system_id IN ('269008', '37H009') THEN 'MO' WHEN regexp_matches(r.ho_state, '^[A-Z]{2}$') THEN r.ho_state END AS home_office_state,
   r.fiscal_year_end
 FROM placed r JOIN named USING (system_id)
 LEFT JOIN (SELECT DISTINCT parent_id, parent_name FROM parents) p ON p.parent_id = r.system_id
